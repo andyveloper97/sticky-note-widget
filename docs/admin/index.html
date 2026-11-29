@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>andyveloper — Admin</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f4f0;--surface:#fff;--text:#242521;--muted:#696c62;--border:#e3e2da;--accent:#33392e;--on:#fff;--pill:#edeee7;--danger:#ad3737}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC","Segoe UI",sans-serif}
+main{max-width:820px;margin:auto;padding:24px 18px 54px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}
+.brand{font-weight:800;font-size:24px;letter-spacing:-1.5px}h1{font-size:34px;letter-spacing:-1.3px;line-height:1.2;margin:8px 0}h2{font-size:21px;letter-spacing:-.5px;margin:0 0 12px}p{margin:0 0 12px}a{color:inherit;text-underline-offset:3px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:21px;padding:20px;margin:16px 0;scroll-margin-top:16px}
+.muted,.small{color:var(--muted)}.small{font-size:12px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.stat{background:var(--surface);padding:16px;border-radius:18px;border:1px solid var(--border)}.stat b{display:block;font-size:30px;letter-spacing:-1px}
+.message{padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow-wrap:anywhere}.bad{color:var(--danger)}
+.product{padding:14px 0;border-top:1px solid var(--border)}.productTop{display:flex;align-items:center;justify-content:space-between;gap:10px}.productTop strong{font-size:16px;overflow-wrap:anywhere}.pill{background:var(--pill);border-radius:24px;padding:5px 10px;font-size:12px;white-space:nowrap}.urlText{overflow-wrap:anywhere;margin:8px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.actions>*{flex:1}
+button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 13px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font:600 14px/1.4 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}.primary{background:var(--accent);color:var(--on);border-color:transparent}.wide{display:flex;width:100%;margin:10px 0}.danger{color:var(--danger)}
+label{display:block;font-weight:650;margin:13px 0 6px}input,textarea,select{width:100%;font:16px/1.4 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--bg);min-height:44px}textarea{resize:vertical}input:disabled{opacity:.6}
+summary{font-size:13px;cursor:pointer;color:var(--muted);padding:8px 0}details button{margin:8px 8px 0 0}#json{font:12px/1.5 ui-monospace,SFMono-Regular,monospace}
+footer{margin-top:24px;font-size:12px;color:var(--muted)}:focus-visible{outline:3px solid #7696c5;outline-offset:2px}
+@media(prefers-color-scheme:dark){:root{--bg:#171916;--surface:#222520;--text:#f2f3ee;--muted:#b1b6a9;--border:#353a31;--accent:#e5eadc;--on:#232820;--pill:#34392f;--danger:#ff9292}}
+</style></head>
+<body><main><header><span class="brand">andyveloper.</span><a href="../" class="button">查看商店 ↗</a></header>
+<div class="eyebrow">Creator workspace · v1.0</div><h1>管理後台</h1><p class="muted">集中管理 Widget、上架狀態與安裝連結。</p>
+<div class="stats"><div class="stat"><span class="small">安裝項目</span><b id="count">—</b></div><div class="stat"><span class="small">商店上架</span><b id="visibleCount">—</b></div></div>
+<div id="message" class="message" role="status" aria-live="polite">讀取 GitHub 中…</div>
+<section class="card"><div class="productTop"><h2>產品清單</h2><button type="button" id="reload">重新整理</button></div><p class="small" id="state">尚未載入</p><div id="list"></div></section>
+<section class="card" id="editor"><h2 id="formTitle">新增產品</h2><form id="form">
+<label for="pid">Product ID</label><input id="pid" placeholder="stock-heatmap" autocapitalize="none" spellcheck="false" required>
+<label for="url">GitHub Raw URL</label><textarea id="url" rows="3" placeholder="https://raw.githubusercontent.com/andyveloper97/..." required autocapitalize="none" spellcheck="false"></textarea>
+<label for="file">安裝檔名</label><input id="file" placeholder="Stock-Heatmap.js" required autocapitalize="none" spellcheck="false">
+<label for="title">商店名稱</label><input id="title" placeholder="World's Stock Heatmap" maxlength="90">
+<label for="description">英文產品簡介</label><textarea id="description" rows="3" maxlength="600"></textarea>
+<label for="version">版本標籤（選填）</label><input id="version" placeholder="1.0.0" maxlength="30">
+<label for="visibility">上架狀態</label><select id="visibility"><option value="hidden">隱藏（安裝連結仍可使用）</option><option value="beta">Beta 上架</option><option value="public">公開上架</option></select>
+<div class="actions"><button type="button" id="cancel">清除／新增</button><button type="submit" class="primary" disabled>儲存草稿</button></div>
+<p class="small">請先確認原始碼已上傳且可讀取。版本標籤僅供顯示，不會自動建立 GitHub Release。</p></form></section>
+<section class="card"><h2>提交產品更新</h2><p class="muted">這個頁面不儲存 GitHub Token。修改先放在此頁草稿，最後由你的 GitHub 帳號完成提交。</p><p class="small" id="publishHint">請先載入清單。</p>
+<button class="wide" id="verify" disabled>1. 核對 GitHub 最新版本</button><button class="wide primary" id="copyJson" disabled>2. 複製完整 Manifest JSON</button><a class="button wide" href="https://github.com/andyveloper97/sticky-note-widget/edit/main/installer/manifest.json" target="_blank" rel="noopener">3. 開啟 GitHub 編輯器 ↗</a><p class="small">在 GitHub 編輯器選取全部原始內容，貼上已複製的 JSON，確認沒有其他人的更新被覆蓋，再按 Commit changes。回到本頁重新整理，確認提交結果。請勿在提交前關閉本頁。</p>
+<details><summary>查看完整草稿 JSON</summary><textarea id="json" rows="14" readonly aria-label="Manifest JSON"></textarea></details></section>
+<section class="card"><h2>網站與版本</h2><a class="button wide" href="https://github.com/andyveloper97/sticky-note-widget/edit/main/docs/index.html" target="_blank" rel="noopener">編輯網站文案與版型 ↗</a><a class="button wide" href="https://github.com/andyveloper97/sticky-note-widget/releases" target="_blank" rel="noopener">GitHub Releases ↗</a><a class="button wide" href="https://github.com/andyveloper97/sticky-note-widget/actions" target="_blank" rel="noopener">部署與更新紀錄 ↗</a><a class="button wide" href="https://github.com/andyveloper97/sticky-note-widget/settings/pages" target="_blank" rel="noopener">Pages 設定 ↗</a><p class="small">上架資訊提交後，商店及 Installer 直接讀取遠端 Manifest。網站版型則需等待 Pages 重新部署。安裝次數統計尚未接入。</p></section>
+<footer>此頁為公開可讀的管理輔助工具，不是有獨立登入驗證的私人後台。任何訪客都能看到公開 Manifest，但只有具 GitHub 寫入權限的使用者可以提交變更。</footer></main><script>
+"use strict";
+const RAW="https://raw.githubusercontent.com/andyveloper97/sticky-note-widget/main/installer/manifest.json",GITHUB="https://github.com/andyveloper97/sticky-note-widget";
+const $=id=>document.getElementById(id);
+const clone=x=>JSON.parse(JSON.stringify(x));
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const idOK=x=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x)&&!["constructor","prototype","__proto__"].includes(x);
+const fileOK=x=>/^[A-Za-z0-9][A-Za-z0-9 ._-]*\.js$/.test(x);
+function urlOK(x){try{const u=new URL(x);return u.protocol==="https:"&&u.hostname==="raw.githubusercontent.com"&&!u.username&&!u.password&&!u.port&&u.pathname.startsWith("/andyveloper97/")&&u.pathname.endsWith(".js");}catch{return false;}}
+function signature(o){return JSON.stringify(o,Object.keys(o).sort().reduce((a,k)=>a,[]));}
+function canonical(o){if(Array.isArray(o))return o.map(canonical);if(o&&typeof o==="object"){return Object.fromEntries(Object.keys(o).sort().map(k=>[k,canonical(o[k])]));}return o;}
+const fingerprint=o=>JSON.stringify(canonical(o));
+let base=null,draft=null,editing=null,checked=false;
+function status(message,bad=false){$("message").textContent=message;$("message").className=bad?"message bad":"message";}
+function make(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
+function action(text,fn,cls=""){const b=make("button",text,cls);b.type="button";b.addEventListener("click",fn);return b;}
+function link(id){return "shortcuts://run-shortcut?name="+encodeURIComponent("andyveloper Installer")+"&input=text&text="+encodeURIComponent(id);}
+function dirty(){return base&&draft&&fingerprint(base)!==fingerprint(draft);}
+async function fetchManifest(){
+ const r=await fetch(RAW+"?t="+Date.now(),{cache:"no-store",credentials:"omit"});
+ if(!r.ok)throw Error("HTTP "+r.status);
+ const x=await r.json();
+ if(!x||typeof x!=="object"||Array.isArray(x)||Object.entries(x).some(([k,v])=>!idOK(k)||!v||typeof v.url!=="string"||typeof v.filename!=="string"))throw Error("Manifest 格式不符合預期");
+ return x;
+}
+async function load(){
+ if(dirty()&&!confirm("重新載入將捨棄尚未提交的草稿，確定？"))return;
+ $("reload").disabled=true;
+ try{base=await fetchManifest();draft=clone(base);checked=false;editing=null;resetForm();render();status("已讀取 GitHub 最新產品清單。");}
+ catch(e){status("讀取失敗："+e.message,true);}
+ finally{$("reload").disabled=false;}
+}
+function resetForm(){
+ editing=null;$("formTitle").textContent="新增產品";$("pid").disabled=false;
+ for(const id of ["pid","url","file","title","description","version"])$(id).value="";
+ $("visibility").value="hidden";
+}
+function edit(id){
+ const p=draft[id],s=p.store||{};
+ editing=id;$("formTitle").textContent="編輯 · "+id;
+ $("pid").value=id;$("pid").disabled=true;$("url").value=p.url;
+ $("file").value=p.filename;$("title").value=s.title||"";$("description").value=s.description||"";$("version").value=s.version||"";
+ $("visibility").value=["public","beta","hidden"].includes(s.status)?s.status:"hidden";
+ $("editor").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function render(){
+ if(!draft)return;
+ $("form").querySelector("button[type=submit]").disabled=false;
+ const entries=Object.entries(draft);
+ $("count").textContent=entries.length;
+ $("visibleCount").textContent=entries.filter(([,p])=>["beta","public"].includes(p.store?.status)).length;
+ $("state").textContent=dirty()?"未提交的草稿":"已同步";
+ $("list").replaceChildren();
+ for(const [id,p] of entries){
+  const s=p.store||{},row=make("article",undefined,"product"),top=make("div",undefined,"productTop"),name=make("div");
+  name.append(make("strong",s.title||id),make("div",id,"muted small"));
+  const mark=make("span",s.status==="public"?"公開":s.status==="beta"?"Beta":"隱藏","pill");
+  top.append(name,mark);
+  row.append(top,make("p",p.filename+(s.version?" · v"+s.version:""),"small muted"));
+  const btns=make("div",undefined,"actions");
+  btns.append(action("編輯",()=>edit(id)),action("複製安裝連結",()=>copyText(link(id),"已複製安裝連結。"+(!own(base,id)?" 新產品提交後才會生效。":""))));
+  if(own(base,id)){const test=make("a","測試安裝","button");test.href=link(id);btns.append(test);}
+  row.append(btns);
+  const more=make("details"),sum=make("summary","來源與下架");
+  more.append(sum,make("p",p.url,"small urlText"));
+  if(["public","beta"].includes(s.status)){more.append(action("從商店隱藏",()=>{p.store={...s,status:"hidden"};changed();}));}
+  more.append(action("移除安裝項目",()=>{if(confirm("移除 "+id+"？此操作提交後，既有安裝連結也將失效。")){delete draft[id];if(editing===id)resetForm();changed();}},"danger"));
+  row.append(more);$("list").append(row);
+ }
+ if(!entries.length)$("list").append(make("p","尚無產品。","muted"));
+ $("json").value=JSON.stringify(draft,null,2)+"\n";
+ $("verify").disabled=!dirty();$("copyJson").disabled=!dirty()||!checked;
+ $("publishHint").textContent=!dirty()?"尚無待提交的變更。":checked?"已核對遠端版本，可以複製完整 JSON 至 GitHub。":"草稿已修改，請先檢查遠端版本。";
+}
+function changed(){checked=false;render();status("已儲存至此頁草稿；尚未寫入 GitHub。");}
+async function copyText(t,done){
+ try{await navigator.clipboard.writeText(t);status(done);}
+ catch{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.top="10px";a.style.left="10px";a.style.width="90%";a.style.zIndex="10";document.body.append(a);a.focus();a.select();try{if(document.execCommand("copy")){a.remove();status(done);}else{status("請長按選取文字並手動複製，完成後重新載入此頁。",true);}}catch{status("請長按選取文字並手動複製。",true);}}
+}
+$("form").addEventListener("submit",e=>{
+ e.preventDefault();if(!draft)return;
+ const id=editing||$("pid").value.trim(),url=$("url").value.trim(),filename=$("file").value.trim(),title=$("title").value.trim(),description=$("description").value.trim(),version=$("version").value.trim(),visibility=$("visibility").value;
+ if(!idOK(id))return status("Product ID 必須是英文小寫、數字及連字號。",true);
+ if(!urlOK(url))return status("請使用 andyveloper97 的 GitHub Raw .js HTTPS 網址。",true);
+ if(!fileOK(filename))return status("請填寫安全的 .js 檔名，不可包含路徑。",true);
+ if(!editing&&own(draft,id))return status("Product ID 已存在。",true);
+ if(Object.entries(draft).some(([k,p])=>k!==id&&p.filename.toLowerCase()===filename.toLowerCase()))return status("檔名重複，可能覆蓋其他腳本。",true);
+ if(visibility!=="hidden"&&(!title||!description))return status("上架產品必須填寫名稱及簡介。",true);
+ const previous=own(draft,id)?draft[id]:{};
+ draft[id]={...previous,url,filename,store:{...(previous.store||{}),title,description,version,status:visibility}};
+ resetForm();changed();
+});
+$("cancel").addEventListener("click",resetForm);
+$("reload").addEventListener("click",load);
+$("verify").addEventListener("click",async()=>{
+ $("verify").disabled=true;checked=false;
+ try{const latest=await fetchManifest();if(fingerprint(latest)!==fingerprint(base)){status("GitHub 清單已被其他操作更新。請先保留需要的草稿資料，再重新載入並重新套用；不要覆寫。",true);}else{checked=true;status("遠端版本核對一致。可複製 JSON 並至 GitHub 提交。");}}
+ catch(e){status("核對失敗："+e.message,true);}
+ finally{render();}
+});
+$("copyJson").addEventListener("click",()=>{if(checked&&dirty())copyText($("json").value,"已複製完整 JSON；請在 GitHub 編輯器替換內容並 Commit changes。");});
+load();
+</script></body></html>

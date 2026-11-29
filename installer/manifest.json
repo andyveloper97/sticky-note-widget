@@ -9,6 +9,12 @@
   },
   "sticky-note-test-3": {
     "url": "https://raw.githubusercontent.com/andyveloper97/sticky-note-widget/main/Sticky-Note.js",
-    "filename": "andyveloper-install-test-3.js"
+    "filename": "andyveloper-install-test-3.js",
+    "store": {
+      "title": "Sticky Note",
+      "description": "A customizable note widget with three themes, adjustable transparency and separate notes.",
+      "version": "1.0.0",
+      "status": "beta"
+    }
   }
 }

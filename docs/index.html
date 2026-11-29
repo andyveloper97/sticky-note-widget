@@ -53,19 +53,11 @@ footer{color:var(--muted);font-size:12px;display:flex;justify-content:space-betw
 <h1>Little tools.<br>Better every day.</h1>
 <p class="muted">Custom Home Screen widgets, without writing a line of code.</p>
 </section>
-<article class="card product" id="sticky-note">
-<div class="demo" aria-label="Illustrative preview of a translucent sticky note widget">
+<section id="catalog" aria-live="polite"><p class="muted">Loading widgets…</p></section>
+<template id="sticky-preview"><div class="demo" aria-label="Illustrative preview of a translucent sticky note widget">
 <div class="note"><strong>Things to remember</strong><span>Pick up coffee.<br>Make something useful.<br>Keep it simple.</span></div>
 <div class="demo-caption">Illustrative widget preview</div>
-</div>
-<div>
-<div class="eyebrow">Free · Beta</div>
-<h2>Sticky Note</h2>
-<p class="muted">A customizable note widget with three themes, adjustable transparency and separate notes.</p>
-<a class="btn primary" href="shortcuts://run-shortcut?name=andyveloper%20Installer&amp;input=text&amp;text=sticky-note-test-3">Install Sticky Note (Beta)</a>
-<p class="small" style="margin:10px 0 0">Already set up? Tap Install. New here? Complete the two steps below first.</p>
-</div>
-</article>
+</div></template>
 <section class="card" id="setup">
 <div class="eyebrow">First time only</div>
 <h2>Set up once.</h2>
@@ -73,7 +65,7 @@ footer{color:var(--muted);font-size:12px;display:flex;justify-content:space-betw
 <ol class="steps">
 <li><span class="num">1</span><div><h3>Get Scriptable</h3><p class="small">Install the app and open it once. Enable iCloud Drive if needed for the Scriptable folder.</p><a class="btn" href="https://apps.apple.com/app/scriptable/id1405459188">Get Scriptable</a></div></li>
 <li><span class="num">2</span><div><h3>Get andyveloper Installer</h3><p class="small">Open the shared shortcut and add it. Keep its name as <b>andyveloper Installer</b>.</p><a class="btn" href="https://www.icloud.com/shortcuts/d30e33344bfe486d8ba38628ce2eb73b">Get Installer</a></div></li>
-<li><span class="num">3</span><div><h3>Install the widget</h3><p class="small">Return here in Safari, tap Install, and allow the requested permissions. Scriptable should open with a script named <b>andyveloper-install-test-3</b>.</p><a class="btn primary" href="shortcuts://run-shortcut?name=andyveloper%20Installer&amp;input=text&amp;text=sticky-note-test-3">Install Sticky Note (Beta)</a></div></li>
+<li><span class="num">3</span><div><h3>Install your widget</h3><p class="small">Return to the widget list in Safari, tap Install, and allow the requested permissions. Note the script name shown on the widget card.</p><a class="btn primary" href="#catalog">Browse widgets</a></div></li>
 </ol>
 </section>
 <section class="card">
@@ -81,15 +73,50 @@ footer{color:var(--muted);font-size:12px;display:flex;justify-content:space-betw
 <ol class="steps">
 <li><span class="num">1</span><div>Touch and hold the Home Screen. Choose Edit, then Add Widget.</div></li>
 <li><span class="num">2</span><div>Find Scriptable and add a small or medium Run Script widget.</div></li>
-<li><span class="num">3</span><div>Touch and hold the widget, choose Edit Widget, then select <b>andyveloper-install-test-3</b> as the script. Leave Parameter blank for the default note.</div></li>
-<li><span class="num">4</span><div>Tap the widget, write your note and save.</div></li>
+<li><span class="num">3</span><div>Touch and hold the widget, choose Edit Widget, then select the script name shown on the widget card. Follow the individual widget instructions for any parameters.</div></li>
+<li><span class="num">4</span><div>Tap the widget to open it. Follow the widget’s setup instructions.</div></li>
 </ol>
 <details><summary>Install button not working?</summary><p class="small">Open this page in Safari instead of an in-app browser. Make sure the installer is added and has the exact name shown above.</p></details>
 <details><summary>Script not showing up?</summary><p class="small">Check Files → iCloud Drive → Scriptable. If the shared shortcut cannot access the folder, open its editor and set the Save File destination to Scriptable, then disable Ask Where to Save. This is a beta and shared folder permissions are not yet verified on a fresh device.</p></details>
 <details><summary>What does the installer do?</summary><p class="small">It fetches a product list from the developer's public GitHub repository and downloads the selected JavaScript into Scriptable. iOS still requires you to add the Home Screen widget yourself. See the <a href="https://github.com/andyveloper97/sticky-note-widget">source and original manual installation guide</a>.</p></details>
-<p class="small" style="margin:18px 0 0">Beta notice: the installation flow has been tested on the developer's iPhone; importing the shared installer on a separate device is still being validated. Reinstalling this beta replaces the matching test script. Native transparency requires compatible iOS and Scriptable versions.</p>
+<p class="small" style="margin:18px 0 0">Beta notice: the installation flow has been tested on the developer's iPhone; importing the shared installer on a separate device is still being validated. Reinstalling a widget replaces its matching script. Native transparency requires compatible iOS and Scriptable versions.</p>
 </section>
 <footer><span>Built by andyveloper.</span><a href="https://github.com/andyveloper97/sticky-note-widget">View source</a></footer>
 </main>
+<script>
+(async function(){
+"use strict";
+const catalog=document.getElementById("catalog");
+function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+try{
+const response=await fetch("https://raw.githubusercontent.com/andyveloper97/sticky-note-widget/main/installer/manifest.json?t="+Date.now(),{cache:"no-store",credentials:"omit"});
+if(!response.ok)throw new Error("HTTP "+response.status);
+const data=await response.json();
+if(!data||Array.isArray(data)||typeof data!=="object")throw new Error("Invalid catalog");
+const visible=Object.entries(data).filter(([id,p])=>p&&typeof p.filename==="string"&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)&&p.store&&["beta","public"].includes(p.store.status)&&typeof p.store.title==="string"&&p.store.title.trim());
+catalog.replaceChildren();
+for(const [id,p] of visible){
+const meta=p.store,card=node("article","card product");
+card.id=id;
+if(id==="sticky-note-test-3"||id==="sticky-note"){
+card.append(document.getElementById("sticky-preview").content.cloneNode(true));
+}else{
+const visual=node("div","demo");const title=node("div","note");
+title.append(node("strong","",meta.title),node("span","","iPhone Home Screen widget"));
+visual.append(title,node("div","demo-caption","Illustrative widget preview"));
+card.append(visual);
+}
+const body=node("div");
+body.append(node("div","eyebrow","Free"+(meta.status==="beta"?" · Beta":"")+(meta.version?" · v"+meta.version:"")),node("h2","",meta.title),node("p","muted",meta.description||""));
+const install=node("a","btn primary","Install "+meta.title+(meta.status==="beta"?" (Beta)":""));
+install.href="shortcuts://run-shortcut?name="+encodeURIComponent("andyveloper Installer")+"&input=text&text="+encodeURIComponent(id);
+body.append(install,node("p","small","Script: "+p.filename.replace(/\.js$/i,"")));
+const tip=node("p","small","New here? Complete the one-time setup below.");tip.style.marginBottom="0";body.append(tip);
+card.append(body);catalog.append(card);
+}
+if(!visible.length)catalog.append(node("p","muted","No widgets are currently listed."));
+}catch(err){catalog.replaceChildren(node("p","muted","The widget catalog could not be loaded. Please refresh this page in Safari."));}
+})();
+</script>
 </body>
 </html>
