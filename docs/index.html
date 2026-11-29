@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f4f0">
+<title>andyveloper — Widgets for iPhone</title>
+<meta name="description" content="Small, useful iPhone widgets by andyveloper. Try the Sticky Note installer beta.">
+<style>
+:root{color-scheme:light dark;--bg:#f5f4f0;--surface:#fff;--text:#242521;--muted:#696c62;--border:#e3e2da;--accent:#33392e;--on-accent:#fff;--pill:#edeee7;--shadow:0 12px 40px #292b2410}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.22em}
+.wrap{max-width:860px;margin:auto;padding:24px 22px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 32px}
+.brand{font-weight:800;font-size:22px;letter-spacing:-1.4px;text-decoration:none}
+.tag{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.1em;background:var(--pill);padding:6px 10px;border-radius:50px}
+.hero{padding:10px 0 32px}
+.eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+h1{font-size:clamp(36px,8vw,58px);line-height:1.03;letter-spacing:-.055em;margin:12px 0 14px;max-width:680px}
+h2{font-size:24px;letter-spacing:-.045em;margin:0 0 8px}
+h3{font-size:17px;letter-spacing:-.025em;margin:0 0 4px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.demo{background:radial-gradient(ellipse at 22% 90%,#617c9b 0%,#263a54 42%,#16253a 86%);min-height:206px;border-radius:18px;display:grid;place-items:center;padding:22px;color:white}
+.note{width:100%;max-width:300px;min-height:136px;border:1px solid #ffffff55;background:#ffffff22;box-shadow:inset 0 1px 1px #ffffff44,0 10px 30px #0002;border-radius:23px;padding:16px 18px}
+.note strong{font-size:15px;display:block;margin-bottom:8px;letter-spacing:-.025em}
+.note span{font-size:13px;line-height:1.65}
+.demo-caption{font-size:10px;opacity:.8;align-self:end;margin-top:8px;text-align:center}
+.btn{min-height:50px;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;text-decoration:none;font-weight:650;letter-spacing:-.02em;text-align:center;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #7696c5;outline-offset:3px}
+.small{font-size:13px;color:var(--muted)}
+.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;border-top:1px solid var(--border);padding:14px 0 0}
+.num{width:30px;height:30px;border-radius:50%;background:var(--pill);display:grid;place-items:center;font-size:13px;font-weight:700}
+.steps .btn{margin-top:8px}
+details{border-top:1px solid var(--border);padding:13px 0 0;margin-top:14px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0}
+footer{color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:8px 2px}
+@media(max-width:570px){.wrap{padding:18px 16px 40px}.card{padding:18px}.product{grid-template-columns:1fr;gap:18px}.demo{min-height:180px}header{padding-bottom:20px}}
+@media(prefers-color-scheme:dark){:root{--bg:#171916;--surface:#222520;--text:#f2f3ee;--muted:#b1b6a9;--border:#353a31;--accent:#e5eadc;--on-accent:#232820;--pill:#34392f;--shadow:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><a href="./" class="brand">andyveloper.</a><span class="tag">Installer beta</span></header>
+<section class="hero">
+<div class="eyebrow">Made for iPhone</div>
+<h1>Little tools.<br>Better every day.</h1>
+<p class="muted">Custom Home Screen widgets, without writing a line of code.</p>
+</section>
+<article class="card product" id="sticky-note">
+<div class="demo" aria-label="Illustrative preview of a translucent sticky note widget">
+<div class="note"><strong>Things to remember</strong><span>Pick up coffee.<br>Make something useful.<br>Keep it simple.</span></div>
+<div class="demo-caption">Illustrative widget preview</div>
+</div>
+<div>
+<div class="eyebrow">Free · Beta</div>
+<h2>Sticky Note</h2>
+<p class="muted">A customizable note widget with three themes, adjustable transparency and separate notes.</p>
+<a class="btn primary" href="shortcuts://run-shortcut?name=andyveloper%20Installer&amp;input=text&amp;text=sticky-note-test-3">Install Sticky Note (Beta)</a>
+<p class="small" style="margin:10px 0 0">Already set up? Tap Install. New here? Complete the two steps below first.</p>
+</div>
+</article>
+<section class="card" id="setup">
+<div class="eyebrow">First time only</div>
+<h2>Set up once.</h2>
+<p class="muted">You need two free tools to install and run these widgets.</p>
+<ol class="steps">
+<li><span class="num">1</span><div><h3>Get Scriptable</h3><p class="small">Install the app and open it once. Enable iCloud Drive if needed for the Scriptable folder.</p><a class="btn" href="https://apps.apple.com/app/scriptable/id1405459188">Get Scriptable</a></div></li>
+<li><span class="num">2</span><div><h3>Get andyveloper Installer</h3><p class="small">Open the shared shortcut and add it. Keep its name as <b>andyveloper Installer</b>.</p><a class="btn" href="https://www.icloud.com/shortcuts/d30e33344bfe486d8ba38628ce2eb73b">Get Installer</a></div></li>
+<li><span class="num">3</span><div><h3>Install the widget</h3><p class="small">Return here in Safari, tap Install, and allow the requested permissions. Scriptable should open with a script named <b>andyveloper-install-test-3</b>.</p><a class="btn primary" href="shortcuts://run-shortcut?name=andyveloper%20Installer&amp;input=text&amp;text=sticky-note-test-3">Install Sticky Note (Beta)</a></div></li>
+</ol>
+</section>
+<section class="card">
+<div class="eyebrow">Home Screen</div><h2>Make it yours.</h2>
+<ol class="steps">
+<li><span class="num">1</span><div>Touch and hold the Home Screen. Choose Edit, then Add Widget.</div></li>
+<li><span class="num">2</span><div>Find Scriptable and add a small or medium Run Script widget.</div></li>
+<li><span class="num">3</span><div>Touch and hold the widget, choose Edit Widget, then select <b>andyveloper-install-test-3</b> as the script. Leave Parameter blank for the default note.</div></li>
+<li><span class="num">4</span><div>Tap the widget, write your note and save.</div></li>
+</ol>
+<details><summary>Install button not working?</summary><p class="small">Open this page in Safari instead of an in-app browser. Make sure the installer is added and has the exact name shown above.</p></details>
+<details><summary>Script not showing up?</summary><p class="small">Check Files → iCloud Drive → Scriptable. If the shared shortcut cannot access the folder, open its editor and set the Save File destination to Scriptable, then disable Ask Where to Save. This is a beta and shared folder permissions are not yet verified on a fresh device.</p></details>
+<details><summary>What does the installer do?</summary><p class="small">It fetches a product list from the developer's public GitHub repository and downloads the selected JavaScript into Scriptable. iOS still requires you to add the Home Screen widget yourself. See the <a href="https://github.com/andyveloper97/sticky-note-widget">source and original manual installation guide</a>.</p></details>
+<p class="small" style="margin:18px 0 0">Beta notice: the installation flow has been tested on the developer's iPhone; importing the shared installer on a separate device is still being validated. Reinstalling this beta replaces the matching test script. Native transparency requires compatible iOS and Scriptable versions.</p>
+</section>
+<footer><span>Built by andyveloper.</span><a href="https://github.com/andyveloper97/sticky-note-widget">View source</a></footer>
+</main>
+</body>
+</html>
