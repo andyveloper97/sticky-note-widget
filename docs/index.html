@@ -17,26 +17,30 @@
 .install-final .primary svg{width:20px;height:20px;flex:none}
 #setup .fine{margin:12px 0 0}
 @media(max-width:350px){.install-tools .tool{gap:8px}.install-tools .tool-btn{padding:7px 10px}.install-tools .tool-text strong{font-size:14px}}
+
+/* Minimal public storefront copy. Retain Option A install layout. */
+.hero{padding:8px 0 24px}.hero h1{margin:4px 0 0;font-size:clamp(34px,7vw,48px)}
+@media(max-width:580px){.hero{padding:6px 0 20px}}
 </style></head><body><main>
-<header><a href="./" class="brand">andyveloper.</a><div class="nav"><button class="bare" id="help" type="button">Install help</button><button class="lang" id="lang" type="button">中文</button></div></header>
+<header><a href="./" class="brand">andyveloper.</a><div class="nav"><button class="bare" id="help" type="button">Help</button><button class="lang" id="lang" type="button">中文</button></div></header>
 <section id="browser-banner" class="banner" hidden><p id="browser-text"></p><button class="bare" id="copy" type="button">Copy link</button></section>
-<section class="hero"><div class="kicker">MADE FOR iPHONE</div><h1 id="headline">Small widgets. Better days.</h1><p id="subhead">Independent widgets for your iPhone.</p></section>
-<h2 class="section-title" id="catalog-title">Widgets</h2><section class="catalog" id="catalog" aria-live="polite"><p class="muted">Loading widgets…</p></section>
+<section class="hero"><h1 id="headline">Widgets for iPhone.</h1></section>
+<section class="catalog" id="catalog" aria-live="polite" aria-labelledby="headline"><p class="muted">Loading widgets…</p></section>
 <template id="sticky-preview"><div class="note" aria-label="Illustrative Sticky Note widget preview"><strong>Little reminders</strong><span>Pick up coffee.</span><span>Make something useful.</span><span>Keep it simple.</span></div></template>
-<footer>by andyveloper · iPhone widgets</footer></main>
-<div class="overlay" id="overlay" hidden><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="panel-title"><div class="handle"></div><div class="sheet-head"><div><div class="kicker" id="panel-kicker">iPHONE WIDGET</div><h2 id="panel-title">Install</h2></div><button class="close" id="close" type="button" aria-label="Close">×</button></div>
+</main>
+<div class="overlay" id="overlay" hidden><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="panel-title"><div class="handle"></div><div class="sheet-head"><div><div class="kicker" id="panel-kicker">INSTALL</div><h2 id="panel-title">Install</h2></div><button class="close" id="close" type="button" aria-label="Close">×</button></div>
 <p id="status" class="notice" role="status" hidden></p><p id="inapp" class="notice" hidden></p>
 <div id="setup">
-<p class="intro" id="setup-intro">First time? Get these two free tools once.</p>
+<p class="intro" id="setup-intro">First time? Install both tools first.</p>
 <ol class="install-tools">
 <li class="tool"><div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H7.5C5.9 3 5 4 5 5.6v3.5c0 1.4-.7 2.4-2.5 2.9 1.8.5 2.5 1.5 2.5 2.9v3.5C5 20 5.9 21 7.5 21H9M15 3h1.5C18.1 3 19 4 19 5.6v3.5c0 1.4.7 2.4 2.5 2.9-1.8.5-2.5 1.5-2.5 2.9v3.5c0 1.6-.9 2.6-2.5 2.6H15"/></svg></div><div class="tool-text"><strong id="step-app-title">Scriptable</strong><span id="app-desc">Install and open once</span></div><a id="get-app" class="tool-btn" target="_blank" rel="noopener">Get</a></li>
 <li class="tool"><div class="tool-icon alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div><div class="tool-text"><strong id="step-installer-title">andyveloper Installer</strong><span id="installer-desc">Tap Add Shortcut</span></div><a id="get-installer" class="tool-btn" target="_blank" rel="noopener">Add</a></li>
 <li class="install-final" id="step-install"><button class="primary" id="install" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span id="install-label">Install widget</span></button></li>
 </ol>
-<p class="fine" id="version-note"></p><a class="secondary" id="backup" hidden download></a>
+<a class="secondary" id="backup" hidden download></a>
 </div><a class="secondary" id="check-script" hidden></a>
 <div id="installed" hidden><a class="primary" id="open-script">Open widget</a><div class="home"><strong id="home-title"></strong><p id="home-1"></p><p id="home-2"></p></div></div>
-<a id="manual" class="secondary" href="https://github.com/andyveloper97/sticky-note-widget/releases/download/v1.0.0/Sticky-Note.scriptable" hidden>Alternative download</a>
+<a id="manual" class="secondary" href="https://github.com/andyveloper97/sticky-note-widget/releases/download/v1.0.0/Sticky-Note.scriptable" hidden>Download file instead</a>
 </section></div><script>
 (async()=>{
 "use strict";
@@ -93,17 +97,16 @@ if(result){
 let selected=null,mode="setup",focusBefore=null;
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function set(id,en,cn){$(id).textContent=tr(en,cn);}
-function description(id,p){return zh&&id.startsWith("sticky-note")?"三種主題、透明度調整，每張便條獨立設定。":zh&&p.store.descriptionZh?p.store.descriptionZh:p.store.description||"";}
+function description(id,p){return id.startsWith("sticky-note")?tr("Three themes. Adjustable transparency. Separate notes.","三種主題、透明度可調、獨立便條。"):zh&&p.store.descriptionZh?p.store.descriptionZh:p.store.description||"";}
 function language(){
  document.documentElement.lang=zh?"zh-Hant":"en";
- set("headline","Small widgets. Better days.","小工具，讓日常更順手。");
- set("subhead","Independent widgets for your iPhone.","專為 iPhone 打造的實用小工具。");
- set("catalog-title","Widgets","所有作品");set("help","Install help","安裝協助");
- set("browser-text","For installation, open this page in Safari using the menu in your current app.","請從目前 App 的選單選擇使用 Safari 開啟此頁，再進行安裝。");
+ set("headline","Widgets for iPhone.","iPhone 小工具");
+ set("help","Help","安裝協助");
+ set("browser-text","Open in Safari to install. Use your app’s menu.","請從 App 選單選擇以 Safari 開啟，再進行安裝。");
  set("copy","Copy link","複製網址");
  $("lang").textContent=zh?"EN":"中文";
  $("browser-banner").hidden=!inApp;
- for(const [id,x] of products){x.desc.textContent=description(id,x.p);x.button.textContent=tr("Get","取得");}
+ for(const [id,x] of products){x.desc.textContent=description(id,x.p);x.button.textContent=tr("Get","取得");x.meta.textContent=x.p.store.status==="beta"?tr("FREE · BETA","免費 · 測試版"):tr("FREE","免費");}
  if(!$("overlay").hidden)renderPanel();
 }
 function openPanel(id,kind){
@@ -119,22 +122,22 @@ function renderPanel(){
  const p=products.get(selected)?.p,done=mode==="verified";
  $("panel-title").textContent=p?p.store.title:tr("Installation","安裝小工具");
  $("close").setAttribute("aria-label",tr("Close","關閉"));
- set("panel-kicker",done?"SCRIPT INSTALLED":"FIRST TIME SETUP",done?"腳本已安裝":"首次安裝");
- $("status").hidden=mode==="setup";
+ set("panel-kicker",done?"INSTALLED":"INSTALL",done?"已安裝":"安裝");
+ $("status").hidden=mode==="setup"||done;
  $("status").className=done?"notice good":"notice";
  const msgs={
- verified:tr("Saved and checked by Installer V2.","Installer V2 已儲存並核對腳本。"),
- pending:tr("Waiting for an installation result. If nothing happened, add the installer and try again.","尚未收到安裝結果。若沒有反應，請先加入安裝器再試一次。"),
- unverified:tr("No verified result was returned. Check Scriptable or try the updated installer.","未收到驗證結果。請查看 Scriptable，或重新取得最新版安裝器。"),
- error:tr("Installation could not be confirmed. Make sure both tools are installed and try again.","未能確認安裝。請確認已安裝下列兩個工具，再試一次。"),
- cancel:tr("Installation cancelled. You can try again.","安裝已取消，可以重新安裝。"),
- unmatched:tr("No matching installation request. Please try again.","找不到對應的安裝紀錄，請重新安裝。")
+ verified:tr("Installed.","已安裝。"),
+ pending:tr("Waiting for confirmation. No response? Add the installer and retry.","等待安裝確認。若沒有反應，請加入安裝器後重試。"),
+ unverified:tr("Installation not confirmed. Check Scriptable.","尚未確認安裝，請查看 Scriptable。"),
+ error:tr("Could not install. Check both tools and try again.","無法完成安裝，請確認兩個工具已安裝後重試。"),
+ cancel:tr("Installation cancelled.","已取消安裝。"),
+ unmatched:tr("Please try installing again.","請重新安裝。")
  };
  $("status").textContent=msgs[mode]||"";
- if(mode==="error"&&result?.code==="ICLOUD_FOLDER")$("status").textContent=tr("Open Scriptable once and enable its iCloud access, then retry.","請先開啟 Scriptable 並啟用其 iCloud 存取，再重試。");
+ if(mode==="error"&&result?.code==="ICLOUD_FOLDER")$("status").textContent=tr("Open Scriptable, enable iCloud access and retry.","開啟 Scriptable，允許 iCloud 存取後重試。");
  $("setup").hidden=done;$("step-install").hidden=done||!p;$("install").hidden=done||!p;
  $("install").disabled=inApp;
- set("setup-intro","First time? Get these two free tools once.","第一次使用？先取得這兩個免費工具。");
+ set("setup-intro","First time? Install both tools first.","首次使用？先安裝這兩個工具。");
  set("step-app-title","Scriptable","Scriptable");
  set("step-installer-title","andyveloper Installer","andyveloper Installer");
  set("app-desc","Install and open once","下載並開啟一次");
@@ -142,10 +145,8 @@ function renderPanel(){
  set("get-app","Get","下載");set("get-installer","Add","加入");
  $("get-app").href="https://apps.apple.com/app/scriptable/id1405459188";
  $("get-installer").href=SHARE;
- $("version-note").hidden=SHARE_VERSION===2;
- set("version-note","V2 is being tested. The current shared installer may install without verification.","V2 驗證測試中，目前分享的安裝器可能完成安裝，但不會回傳驗證結果。");
  $("backup").hidden=!BACKUP;if(BACKUP)$("backup").href=BACKUP;
- set("backup","Download installer file","下載捷徑備份檔");
+ set("backup","Download installer","下載安裝器");
  $("install-label").textContent=mode==="setup"?tr("Install widget","安裝 Widget"):tr("Try again","重新安裝");
  $("inapp").hidden=!inApp||done;set("inapp","Open in Safari to continue.","請改用 Safari 安裝。");
  $("installed").hidden=!done;
@@ -155,12 +156,12 @@ function renderPanel(){
  set("open-script","Open widget","開啟 Widget");
  $("check-script").hidden=done||mode!=="unverified"||!p;
  if(p)$("check-script").href="scriptable:///run/"+encodeURIComponent(name);
- set("check-script","Check in Scriptable","在 Scriptable 查看");
+ set("check-script","Open in Scriptable","在 Scriptable 開啟");
  set("home-title","Add to Home Screen","加入主畫面");
- set("home-1","Touch and hold your Home Screen → Add Widget → Scriptable.","長按主畫面 → 加入小工具 → Scriptable。");
- $("home-2").textContent=tr("Edit the widget and select: ","編輯小工具並選擇腳本：")+name;
+ set("home-1","Hold the Home Screen → Add Widget → Scriptable.","長按主畫面 → 加入小工具 → Scriptable。");
+ $("home-2").textContent=tr("Edit Widget → Script: ","編輯小工具 → 腳本：")+name;
  $("manual").hidden=done||!p||!selected.startsWith("sticky-note");
- set("manual","Alternative: download .scriptable file","備用：下載 .scriptable 安裝檔");
+ set("manual","Download file instead","改用檔案安裝");
 }
 function launch(id){
  if(inApp){openPanel(id,"setup");return;}
@@ -198,12 +199,12 @@ try{
   button.type="button";button.setAttribute("aria-label",tr("Get ","取得 ")+p.store.title);
   button.addEventListener("click",()=>{if(verified&&!inApp)launch(id);else openPanel(id,"setup");});
   text.append(el("h2","",p.store.title),desc);line.append(text,button);body.append(meta,line);card.append(visual,body);$("catalog").append(card);
-  products.set(id,{p,desc,button});
+  products.set(id,{p,desc,button,meta});
  }
  if(!products.size)$("catalog").append(el("p","muted",tr("More widgets are coming.","更多作品即將推出。")));
  language();
  if(result)openPanel(products.has(result.id)?result.id:products.keys().next().value||null,result.kind);
  else if(pending&&products.has(pending.id))openPanel(pending.id,"pending");
-}catch(_){$("catalog").replaceChildren(el("p","muted",tr("Could not load widgets. Refresh to try again.","無法載入作品，請重新整理。")));if(result)openPanel(null,result.kind);}
+}catch(_){$("catalog").replaceChildren(el("p","muted",tr("Could not load widgets. Refresh to retry.","無法載入，請重新整理。")));if(result)openPanel(null,result.kind);}
 })();
 </script></body></html>
