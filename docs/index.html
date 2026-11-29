@@ -1,223 +1,187 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f4f0">
-<title>andyveloper — Widgets for iPhone</title>
-<meta name="description" content="Small, useful iPhone widgets by andyveloper. Try the Sticky Note installer beta.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f7f7f5"><title>andyveloper — Widgets</title><meta name="description" content="Independent widgets for iPhone.">
 <style>
-:root{color-scheme:light dark;--bg:#f5f4f0;--surface:#fff;--text:#242521;--muted:#696c62;--border:#e3e2da;--accent:#33392e;--on-accent:#fff;--pill:#edeee7;--shadow:0 12px 40px #292b2410}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-underline-offset:.22em}
-.wrap{max-width:860px;margin:auto;padding:24px 22px 48px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 32px}
-.brand{font-weight:800;font-size:22px;letter-spacing:-1.4px;text-decoration:none}
-.tag{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.1em;background:var(--pill);padding:6px 10px;border-radius:50px}
-.hero{padding:10px 0 32px}
-.eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
-h1{font-size:clamp(36px,8vw,58px);line-height:1.03;letter-spacing:-.055em;margin:12px 0 14px;max-width:680px}
-h2{font-size:24px;letter-spacing:-.045em;margin:0 0 8px}
-h3{font-size:17px;letter-spacing:-.025em;margin:0 0 4px}
-p{margin:0 0 12px}
-.muted{color:var(--muted)}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
-.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
-.demo{background:radial-gradient(ellipse at 22% 90%,#617c9b 0%,#263a54 42%,#16253a 86%);min-height:206px;border-radius:18px;display:grid;place-items:center;padding:22px;color:white}
-.note{width:100%;max-width:300px;min-height:136px;border:1px solid #ffffff55;background:#ffffff22;box-shadow:inset 0 1px 1px #ffffff44,0 10px 30px #0002;border-radius:23px;padding:16px 18px}
-.note strong{font-size:15px;display:block;margin-bottom:8px;letter-spacing:-.025em}
-.note span{font-size:13px;line-height:1.65}
-.demo-caption{font-size:10px;opacity:.8;align-self:end;margin-top:8px;text-align:center}
-.btn{min-height:50px;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;text-decoration:none;font-weight:650;letter-spacing:-.02em;text-align:center;border:1px solid var(--border);background:var(--surface);color:var(--text)}
-.btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #7696c5;outline-offset:3px}
-.small{font-size:13px;color:var(--muted)}
-.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
-.steps li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;border-top:1px solid var(--border);padding:14px 0 0}
-.num{width:30px;height:30px;border-radius:50%;background:var(--pill);display:grid;place-items:center;font-size:13px;font-weight:700}
-.steps .btn{margin-top:8px}
-details{border-top:1px solid var(--border);padding:13px 0 0;margin-top:14px}
-summary{cursor:pointer;font-weight:600}
-details p{margin:10px 0 0}
-footer{color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:8px 2px}
-@media(max-width:570px){.wrap{padding:18px 16px 40px}.card{padding:18px}.product{grid-template-columns:1fr;gap:18px}.demo{min-height:180px}header{padding-bottom:20px}}
-@media(prefers-color-scheme:dark){:root{--bg:#171916;--surface:#222520;--text:#f2f3ee;--muted:#b1b6a9;--border:#353a31;--accent:#e5eadc;--on-accent:#232820;--pill:#34392f;--shadow:none}}
-
-[hidden]{display:none!important}
-button.btn{width:100%;font:inherit;font-weight:650;cursor:pointer}
-.btn.quiet{background:transparent;border-color:transparent;color:var(--muted);font-size:14px;min-height:42px;padding:8px}
-.setup-head,.ready-bar,.setup-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.progress{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 22px}
-.progress span{height:4px;border-radius:4px;background:var(--border)}
-.progress .on{background:var(--accent)}
-.setup-icon{width:56px;height:56px;border-radius:16px;background:var(--pill);display:grid;place-items:center;margin-bottom:16px}
-.setup-icon svg{width:30px;height:30px}
-.step-body .btn{margin-top:10px}
-.setup-note{font-size:12px;color:var(--muted);margin:12px 0 0}
-.setup-controls{margin-top:12px;flex-wrap:wrap}
-.setup-controls button,.ready-bar .btn{width:auto}
-.ready-bar{margin:0 0 20px;padding:12px 14px;border:1px solid var(--border);border-radius:16px}
-.ready-bar p{margin:0}
-.product .btn{margin:14px 0 10px}
-.script-name{overflow-wrap:anywhere}
-.selected{font-size:13px;padding:10px 12px;background:var(--pill);border-radius:12px;margin-bottom:16px}
-#setup,#catalog{scroll-margin-top:16px}
-@media(max-width:570px){.setup-controls,.ready-bar{gap:6px}.setup-controls button,.ready-bar .btn{font-size:12px}}
-
-</style>
-</head>
-<body>
-<main class="wrap">
-<header><a href="./" class="brand">andyveloper.</a><span class="tag">Installer beta</span></header>
-<section class="hero">
-<div class="eyebrow">Made for iPhone</div>
-<h1>Little tools.<br>Better every day.</h1>
-<p class="muted">Custom Home Screen widgets, without writing a line of code.</p>
-</section>
-<section class="card" id="setup" aria-label="One-time setup">
-<div class="setup-head"><div class="eyebrow">One-time setup</div><span id="step-count" class="small" aria-live="polite">Step 1 of 3</span></div>
-<div class="progress" aria-hidden="true"><span id="progress-0"></span><span id="progress-1"></span><span id="progress-2"></span></div>
-<p class="selected" id="selected-product" hidden></p>
-<div class="step-body" id="step-0">
-<div class="setup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H7a2 2 0 0 0-2 2v4c0 2-1 3-3 3 2 0 3 1 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4c0 2 1 3 3 3-2 0-3 1-3 3v4a2 2 0 0 1-2 2h-2"/></svg></div>
-<h2>Get Scriptable.</h2>
-<p class="muted">Install the free app, open it once, then return to this page in Safari.</p>
-<a class="btn primary" href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Get Scriptable</a>
-<button class="btn" id="scriptable-done" type="button">I've installed and opened it</button>
-<p class="setup-note">The installer uses Scriptable's iCloud Drive folder. Enable iCloud Drive and Scriptable's iCloud access if needed.</p>
-</div>
-<div class="step-body" id="step-1" hidden>
-<div class="setup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></div>
-<h2>Get the installer.</h2>
-<p class="muted">Open the shared shortcut, tap <strong>Add Shortcut</strong>, then return to this page. Leave its name unchanged.</p>
-<a class="btn primary" href="https://www.icloud.com/shortcuts/cdff6895b5ca45d5a0eb43e09d8e8f2a" target="_blank" rel="noopener">Add andyveloper Installer</a>
-<button class="btn" id="installer-done" type="button">I've added the shortcut</button>
-<a class="btn" id="backup-link" hidden download>Download installer file</a>
-<details><summary>Can't add the shortcut?</summary><p class="small">Open this website in Safari instead of an in-app browser. If the iCloud page does not load or the shortcut cannot be added, do not continue to installation. Try reopening the share link in Safari. If the issue persists, contact the developer.</p></details>
-<p class="setup-note">The shortcut is named <strong>andyveloper Installer</strong>. Opening its share page alone does not add it.</p>
-</div>
-<div class="step-body" id="step-2" hidden>
-<div class="setup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div>
-<h2>Ready to install.</h2>
-<p class="muted">Choose a widget and allow any first-run permissions. Scriptable should open with the downloaded script.</p>
-<a class="btn primary" id="finish-setup" href="#catalog">Browse widgets</a>
-<p class="setup-note">Your setup confirmation is remembered in this browser. You can repeat setup if you remove the installer.</p>
-</div>
-<div class="setup-controls"><button class="btn quiet" id="setup-back" type="button" hidden>← Back</button><button class="btn quiet" id="already-setup" type="button">Already have both installed?</button></div>
-<noscript><p class="small">JavaScript is required for this setup guide. Return in Safari with JavaScript enabled.</p></noscript>
-</section>
-<section class="ready-bar" id="ready-bar" hidden>
-<div><strong>Setup completed</strong><p class="small">Based on your confirmation.</p></div>
-<button class="btn" type="button" id="reset-setup">Set up again</button>
-</section>
-<section id="catalog" aria-live="polite"><p class="muted">Loading widgets…</p></section>
-<template id="sticky-preview"><div class="demo" aria-label="Illustrative preview of a translucent sticky note widget">
-<div class="note"><strong>Things to remember</strong><span>Pick up coffee.<br>Make something useful.<br>Keep it simple.</span></div>
-<div class="demo-caption">Illustrative widget preview</div>
-</div></template>
-
-<section class="card">
-<div class="eyebrow">Home Screen</div><h2>Make it yours.</h2>
-<ol class="steps">
-<li><span class="num">1</span><div>Touch and hold the Home Screen. Choose Edit, then Add Widget.</div></li>
-<li><span class="num">2</span><div>Find Scriptable and add a small or medium Run Script widget.</div></li>
-<li><span class="num">3</span><div>Touch and hold the widget, choose Edit Widget, then select the script name shown on the widget card. Follow the individual widget instructions for any parameters.</div></li>
-<li><span class="num">4</span><div>Tap the widget to open it. Follow the widget’s setup instructions.</div></li>
-</ol>
-<details><summary>Install button not working?</summary><p class="small">If Shortcuts says the installer cannot be found, return to <a href="#setup" id="repair-setup">setup</a> and add the installer first. Use Safari instead of an in-app browser.</p></details>
-<details><summary>Script not showing up?</summary><p class="small">Make sure Scriptable has iCloud Drive access and allow any permission requests during installation. If installation still fails, stop and contact the developer. You should not need to edit shortcut actions yourself.</p></details>
-<details><summary>What does the installer do?</summary><p class="small">It fetches a product list from the developer's public GitHub repository and downloads the selected JavaScript into Scriptable. iOS still requires you to add the Home Screen widget yourself. See the <a href="https://github.com/andyveloper97/sticky-note-widget">source and original manual installation guide</a>.</p></details>
-<p class="small" style="margin:18px 0 0">Beta notice: the installation flow has been tested on the developer's iPhone; importing the shared installer on a separate device is still being validated. Reinstalling a widget replaces its matching script. Native transparency requires compatible iOS and Scriptable versions.</p>
-</section>
-<footer><span>Built by andyveloper.</span><a href="https://github.com/andyveloper97/sticky-note-widget">View source</a></footer>
-</main>
-<script>
-
-(async function(){
+:root{color-scheme:light dark;--bg:#f7f7f5;--surface:#fff;--text:#222420;--muted:#777a72;--line:#e7e8e3;--soft:#f0f1ed;--ink:#30382e;--on:#fff;--good:#296747;--goodbg:#eaf4ed}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;-webkit-font-smoothing:antialiased}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid #789bcf;outline-offset:3px}main{max-width:820px;margin:auto;padding:18px 22px 40px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 20px}.brand{font-weight:800;font-size:23px;letter-spacing:-1.4px}.nav{display:flex;align-items:center;gap:14px}.bare{border:0;background:none;color:var(--muted);font-size:13px;padding:9px 0}.lang{border:1px solid var(--line);border-radius:30px;padding:6px 12px;background:var(--surface);color:var(--text);font-size:12px}.hero{padding:16px 0 28px}.kicker{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.12em}h1{font-size:clamp(35px,7vw,54px);line-height:1.12;letter-spacing:-.05em;margin:10px 0}h2{font-size:21px;letter-spacing:-.035em;line-height:1.25;margin:0}p{margin:0}.muted,.hero p{color:var(--muted)}.section-title{font-size:18px;font-weight:650;margin:0 0 12px}.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.product{background:var(--surface);border:1px solid var(--line);border-radius:23px;overflow:hidden;min-width:0}.visual{height:188px;background:radial-gradient(ellipse at 18% 95%,#6986a6,#2b4059 43%,#17273c 88%);padding:22px;display:grid;place-items:center}.note{width:min(95%,265px);padding:17px 19px;border-radius:23px;background:#ffffff25;border:1px solid #ffffff55;color:white;box-shadow:inset 0 1px 1px #ffffff50,0 10px 28px #0002}.note strong{display:block;font-size:14px;margin-bottom:9px}.note span{display:block;font-size:12px;line-height:1.8}.generic-preview{color:white;font-size:24px;font-weight:650;text-align:center}.product-body{padding:16px 17px 20px}.product-line{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:6px}.product-text{min-width:0}.description{font-size:13px;color:var(--muted);margin-top:6px}.get,.tool-btn{border:0;border-radius:40px;background:var(--soft);color:var(--text);padding:8px 16px;font-weight:700;flex:none;font-size:14px;text-align:center}.banner,.notice{border-radius:14px;background:var(--soft);padding:12px 14px;font-size:13px;color:var(--muted);margin-bottom:14px}.banner .bare{margin-top:3px}.notice.good{color:var(--good);background:var(--goodbg)}footer{font-size:12px;color:var(--muted);padding:24px 0}.sheet-open{overflow:hidden}.overlay{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:10;padding-top:24px}.sheet{background:var(--surface);width:min(100%,480px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border-radius:25px 25px 0 0;padding:16px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 15px 55px #0003}.handle{margin:0 auto 14px;background:var(--line);width:35px;height:4px;border-radius:6px}.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.sheet-head h2{font-size:26px;margin-top:4px}.close{border:0;background:var(--soft);color:var(--muted);border-radius:50%;width:34px;height:34px;font-size:22px;line-height:1}.intro{font-size:13px;color:var(--muted);margin-bottom:12px}.tool{border-top:1px solid var(--line);padding:13px 0;display:flex;align-items:center;gap:12px}.tool-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#30476c;color:#fff;font-size:20px;font-weight:700;flex:none}.tool-icon.alt{background:#a38a66}.tool-text{flex:1;min-width:0}.tool-text strong{font-size:14px;display:block;overflow-wrap:anywhere}.tool-text span{display:block;color:var(--muted);font-size:12px;margin-top:2px}.primary{display:block;width:100%;border:0;border-radius:14px;background:var(--ink);color:var(--on);text-align:center;font-weight:650;padding:14px 16px;min-height:48px;margin-top:12px}.primary:disabled{opacity:.45;cursor:default}.fine{font-size:11px;color:var(--muted);margin:9px 0;line-height:1.5}.secondary{display:block;text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0;text-decoration:underline;text-underline-offset:3px}.home{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}.home strong{font-size:14px}.home p{color:var(--muted);font-size:13px;margin:7px 0;overflow-wrap:anywhere}
+@media(max-width:580px){main{padding:14px 18px 28px}.hero{padding:10px 0 24px}.catalog{grid-template-columns:1fr}.visual{height:180px}}@media(min-width:650px){.overlay{align-items:center;padding:20px}.sheet{border-radius:25px}.handle{display:none}}@media(prefers-color-scheme:dark){:root{--bg:#151714;--surface:#20221f;--text:#f0f1ee;--muted:#a9ada4;--line:#363a33;--soft:#30342e;--ink:#e5eadf;--on:#242821;--good:#a1d6ba;--goodbg:#253d30}}
+</style></head><body><main>
+<header><a href="./" class="brand">andyveloper.</a><div class="nav"><button class="bare" id="help" type="button">Install help</button><button class="lang" id="lang" type="button">中文</button></div></header>
+<section id="browser-banner" class="banner" hidden><p id="browser-text"></p><button class="bare" id="copy" type="button">Copy link</button></section>
+<section class="hero"><div class="kicker">MADE FOR iPHONE</div><h1 id="headline">Small widgets. Better days.</h1><p id="subhead">Independent widgets for your iPhone.</p></section>
+<h2 class="section-title" id="catalog-title">Widgets</h2><section class="catalog" id="catalog" aria-live="polite"><p class="muted">Loading widgets…</p></section>
+<template id="sticky-preview"><div class="note" aria-label="Illustrative Sticky Note widget preview"><strong>Little reminders</strong><span>Pick up coffee.</span><span>Make something useful.</span><span>Keep it simple.</span></div></template>
+<footer>by andyveloper · iPhone widgets</footer></main>
+<div class="overlay" id="overlay" hidden><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="panel-title"><div class="handle"></div><div class="sheet-head"><div><div class="kicker" id="panel-kicker">iPHONE WIDGET</div><h2 id="panel-title">Install</h2></div><button class="close" id="close" type="button" aria-label="Close">×</button></div>
+<p id="status" class="notice" role="status" hidden></p><p id="inapp" class="notice" hidden></p>
+<div id="setup"><p class="intro" id="setup-intro"></p><div class="tool"><span class="tool-icon" aria-hidden="true">{ }</span><div class="tool-text"><strong>Scriptable</strong><span id="app-desc"></span></div><a id="get-app" class="tool-btn" target="_blank" rel="noopener">Get</a></div><div class="tool"><span class="tool-icon alt" aria-hidden="true">↓</span><div class="tool-text"><strong>andyveloper Installer</strong><span id="installer-desc"></span></div><a id="get-installer" class="tool-btn" target="_blank" rel="noopener">Add</a></div><p class="fine" id="version-note"></p><a class="secondary" id="backup" hidden download></a></div>
+<button class="primary" id="install" type="button">Install widget</button><a class="secondary" id="check-script" hidden></a>
+<div id="installed" hidden><a class="primary" id="open-script">Open widget</a><div class="home"><strong id="home-title"></strong><p id="home-1"></p><p id="home-2"></p></div></div>
+<a id="manual" class="secondary" href="https://github.com/andyveloper97/sticky-note-widget/releases/download/v1.0.0/Sticky-Note.scriptable" hidden>Alternative download</a>
+</section></div><script>
+(async()=>{
 "use strict";
-const $=id=>document.getElementById(id),catalog=$("catalog"),KEY="andyveloper.setup.v1";
-const BACKUP_FILE_URL=null; // Enable only after a verified .shortcut export is published.
-const products=new Map();
-let state={stage:0,ready:false,pending:""},showCompletion=false;
-try{
- const saved=JSON.parse(localStorage.getItem(KEY)||"null");
- if(saved&&[0,1,2].includes(saved.stage))state={stage:saved.ready===true?2:Math.min(saved.stage,1),ready:saved.ready===true,pending:typeof saved.pending==="string"?saved.pending:""};
-}catch{}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}}
-function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
-function scheme(id){return "shortcuts://run-shortcut?name="+encodeURIComponent("andyveloper Installer")+"&input=text&text="+encodeURIComponent(id);}
-function scrollTo(id){const e=$(id);if(e&&!e.hidden)e.scrollIntoView({block:"start",behavior:"smooth"});}
-function update(){
- const wizard=!state.ready||showCompletion;
- $("setup").hidden=!wizard;$("ready-bar").hidden=wizard;
- for(let i=0;i<3;i++){
-  $("step-"+i).hidden=i!==state.stage;$("progress-"+i).classList.toggle("on",i<=state.stage);
- }
- $("step-count").textContent="Step "+(state.stage+1)+" of 3";
- $("setup-back").hidden=state.stage===0;$("already-setup").hidden=state.ready;
- $("selected-product").hidden=!products.has(state.pending);
- $("selected-product").textContent=products.has(state.pending)?"Selected: "+products.get(state.pending).title:"";
- for(const [id,p] of products){
-  p.button.textContent=state.ready?"Install "+p.title+(p.beta?" (Beta)":""):"Set up & install";
-  p.button.href=state.ready?scheme(id):"#setup";
-  p.tip.textContent=state.ready?"Tap Install to download this widget.":"First-time setup is required once.";
- }
- const selected=products.get(state.pending);
- $("finish-setup").textContent=selected?"Install "+selected.title:"Browse widgets";
- $("finish-setup").href=selected&&state.ready?scheme(state.pending):"#catalog";
-}
-function restart(){
- state={stage:0,ready:false,pending:""};showCompletion=false;persist();update();scrollTo("setup");
-}
-function complete(){
- state.stage=2;state.ready=true;showCompletion=true;persist();update();scrollTo("setup");
-}
-$("scriptable-done").addEventListener("click",()=>{state.stage=1;persist();update();scrollTo("setup");});
-$("installer-done").addEventListener("click",complete);
-$("already-setup").addEventListener("click",()=>{if(confirm("Have you already installed Scriptable and added the andyveloper Installer shortcut?"))complete();});
-$("setup-back").addEventListener("click",()=>{state.stage=Math.max(0,state.stage-1);state.ready=false;showCompletion=false;persist();update();scrollTo("setup");});
-$("reset-setup").addEventListener("click",restart);
-$("repair-setup").addEventListener("click",e=>{e.preventDefault();restart();});
-$("finish-setup").addEventListener("click",e=>{
- e.preventDefault();if(!state.ready)return;
- const installURL=products.has(state.pending)?scheme(state.pending):null;
- showCompletion=false;state.pending="";persist();update();
- if(installURL)window.location.href=installURL;else scrollTo("catalog");
-});
-$("backup-link").hidden=!BACKUP_FILE_URL;
-if(BACKUP_FILE_URL)$("backup-link").href=BACKUP_FILE_URL;
-update();
-try{
- const response=await fetch("https://raw.githubusercontent.com/andyveloper97/sticky-note-widget/main/installer/manifest.json?t="+Date.now(),{cache:"no-store",credentials:"omit"});
- if(!response.ok)throw new Error("HTTP "+response.status);
- const data=await response.json();
- if(!data||Array.isArray(data)||typeof data!=="object")throw new Error("Invalid catalog");
- const visible=Object.entries(data).filter(([id,p])=>p&&typeof p.filename==="string"&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)&&p.store&&["beta","public"].includes(p.store.status)&&typeof p.store.title==="string"&&p.store.title.trim());
- catalog.replaceChildren();
- for(const [id,p] of visible){
-  const meta=p.store,card=node("article","card product");card.id=id;
-  if(id==="sticky-note-test-3"||id==="sticky-note"){
-   card.append($("sticky-preview").content.cloneNode(true));
-  }else{
-   const visual=node("div","demo"),title=node("div","note");
-   title.append(node("strong","",meta.title),node("span","","iPhone Home Screen widget"));
-   visual.append(title,node("div","demo-caption","Illustrative widget preview"));card.append(visual);
-  }
-  const body=node("div");
-  body.append(node("div","eyebrow","Free"+(meta.status==="beta"?" · Beta":"")+(meta.version?" · v"+meta.version:"")),node("h2","",meta.title),node("p","muted",meta.description||""));
-  const button=node("a","btn primary"),tip=node("p","small");
-  button.addEventListener("click",e=>{if(!state.ready){e.preventDefault();state.pending=id;persist();update();scrollTo("setup");}});
-  body.append(button,node("p","small script-name","Script: "+p.filename.replace(/\.js$/i,"")),tip);
-  tip.style.marginBottom="0";products.set(id,{title:meta.title,beta:meta.status==="beta",button,tip});
-  card.append(body);catalog.append(card);
- }
- if(!visible.length)catalog.append(node("p","muted","No widgets are currently listed."));
- if(state.pending&&!products.has(state.pending)){state.pending="";persist();}
- update();
-}catch(err){catalog.replaceChildren(node("p","muted","The widget catalog could not be loaded. Please refresh this page in Safari."));}
-})();
+const BASE="https://andyveloper97.github.io/sticky-note-widget/";
+const MANIFEST="https://raw.githubusercontent.com/andyveloper97/sticky-note-widget/main/installer/manifest.json";
+const SHARE="https://www.icloud.com/shortcuts/cdff6895b5ca45d5a0eb43e09d8e8f2a";
+const SHARE_VERSION=1; // set to 2 only after the new V2 iCloud shortcut is tested and shared
+const BACKUP=null; // signed .shortcut backup, when available
+const PKEY="andyveloper.pending.v2",VKEY="andyveloper.verified.v2",LKEY="andyveloper.lang";
 
-</script>
-</body>
-</html>
+const TTL=30*60*1000;
+function query(obj){return Object.entries(obj).map(([k,v])=>encodeURIComponent(k)+"="+encodeURIComponent(v)).join("&");}
+function params(text){
+ const out=Object.create(null);
+ const q=text.replace(/^\?/,"").split("#")[0];
+ for(const pair of q.split("&")){
+  if(!pair)continue;
+  const at=pair.indexOf("="),key=at<0?pair:pair.slice(0,at),value=at<0?"":pair.slice(at+1);
+  try{out[decodeURIComponent(key.replace(/\+/g," "))]=decodeURIComponent(value.replace(/\+/g," "));}catch(_){}
+ }
+ return out;
+}
+function installURL(base,id,attempt){
+ const callback=cb=>base+"?"+query({cb,product:id,attempt});
+ return "shortcuts://x-callback-url/run-shortcut?"+query({name:"andyveloper Installer",input:"text",text:id,"x-success":callback("success"),"x-error":callback("error"),"x-cancel":callback("cancel")});
+}
+function receipt(search,pending,now){
+ const q=params(search);
+ if(!q.cb)return null;
+ if(!pending||pending.id!==q.product||pending.attempt!==q.attempt||!Number.isFinite(pending.started)||now<pending.started||now-pending.started>TTL)return {kind:"unmatched"};
+ const id=q.product,result=q.result||"";
+ if(q.cb==="success"&&result==="ANDY_V2_OK:"+id)return {kind:"verified",id};
+ if(q.cb==="cancel")return {kind:"cancel",id};
+ if(q.cb==="error")return {kind:"error",id,code:"CALLBACK"};
+ if(q.cb==="success"&&/^ANDY_V2_ERROR:[A-Z_]+$/.test(result))return {kind:"error",id,code:result.slice(14)};
+ return {kind:"unverified",id};
+}
+
+const $=id=>document.getElementById(id),products=new Map();
+const inApp=/\bLine\/|Instagram|FBAN|FBAV|MicroMessenger/i.test(navigator.userAgent||"");
+function get(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(_){return null;}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(_){return false;}}
+function remove(k){try{localStorage.removeItem(k);}catch(_){}}
+let zh=get(LKEY);if(typeof zh!=="boolean")zh=/^zh/i.test(navigator.language||"");
+const tr=(en,cn)=>zh?cn:en;
+let pending=get(PKEY),verified=get(VKEY)?.version===2;
+if(!pending||!Number.isFinite(pending.started)||Date.now()-pending.started>TTL||Date.now()<pending.started){pending=null;remove(PKEY);}
+let result=receipt(location.search,pending,Date.now());
+if(result){
+ if(result.kind==="verified"){verified=true;put(VKEY,{version:2,at:Date.now()});}
+ if(result.kind!=="unmatched"){pending=null;remove(PKEY);}
+ try{history.replaceState(null,"",location.pathname+location.hash);}catch(_){}
+}
+let selected=null,mode="setup",focusBefore=null;
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function set(id,en,cn){$(id).textContent=tr(en,cn);}
+function description(id,p){return zh&&id.startsWith("sticky-note")?"三種主題、透明度調整，每張便條獨立設定。":zh&&p.store.descriptionZh?p.store.descriptionZh:p.store.description||"";}
+function language(){
+ document.documentElement.lang=zh?"zh-Hant":"en";
+ set("headline","Small widgets. Better days.","小工具，讓日常更順手。");
+ set("subhead","Independent widgets for your iPhone.","專為 iPhone 打造的實用小工具。");
+ set("catalog-title","Widgets","所有作品");set("help","Install help","安裝協助");
+ set("browser-text","For installation, open this page in Safari using the menu in your current app.","請從目前 App 的選單選擇使用 Safari 開啟此頁，再進行安裝。");
+ set("copy","Copy link","複製網址");
+ $("lang").textContent=zh?"EN":"中文";
+ $("browser-banner").hidden=!inApp;
+ for(const [id,x] of products){x.desc.textContent=description(id,x.p);x.button.textContent=tr("Get","取得");}
+ if(!$("overlay").hidden)renderPanel();
+}
+function openPanel(id,kind){
+ if($("overlay").hidden)focusBefore=document.activeElement;
+ selected=id;mode=kind;$("overlay").hidden=false;document.body.classList.add("sheet-open");renderPanel();
+ $("close").focus({preventScroll:true});
+}
+function closePanel(){
+ $("overlay").hidden=true;document.body.classList.remove("sheet-open");
+ if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true});
+}
+function renderPanel(){
+ const p=products.get(selected)?.p,done=mode==="verified";
+ $("panel-title").textContent=p?p.store.title:tr("Installation","安裝小工具");
+ $("close").setAttribute("aria-label",tr("Close","關閉"));
+ set("panel-kicker",done?"SCRIPT INSTALLED":"iPHONE WIDGET",done?"腳本已安裝":"iPhone 小工具");
+ $("status").hidden=mode==="setup";
+ $("status").className=done?"notice good":"notice";
+ const msgs={
+ verified:tr("Saved and checked by Installer V2.","Installer V2 已儲存並核對腳本。"),
+ pending:tr("Waiting for an installation result. If nothing happened, add the installer and try again.","尚未收到安裝結果。若沒有反應，請先加入安裝器再試一次。"),
+ unverified:tr("No verified result was returned. Check Scriptable or try the updated installer.","未收到驗證結果。請查看 Scriptable，或重新取得最新版安裝器。"),
+ error:tr("Installation could not be confirmed. Make sure both tools are installed and try again.","未能確認安裝。請確認已安裝下列兩個工具，再試一次。"),
+ cancel:tr("Installation cancelled. You can try again.","安裝已取消，可以重新安裝。"),
+ unmatched:tr("No matching installation request. Please try again.","找不到對應的安裝紀錄，請重新安裝。")
+ };
+ $("status").textContent=msgs[mode]||"";
+ if(mode==="error"&&result?.code==="ICLOUD_FOLDER")$("status").textContent=tr("Open Scriptable once and enable its iCloud access, then retry.","請先開啟 Scriptable 並啟用其 iCloud 存取，再重試。");
+ $("setup").hidden=done;$("install").hidden=done||!p;
+ $("install").disabled=inApp;
+ set("setup-intro","First time? Get these two free tools once.","第一次使用？先取得這兩個免費工具。");
+ set("app-desc","Install and open once","下載並開啟一次");
+ set("installer-desc","Tap Add Shortcut","點選「加入捷徑」");
+ set("get-app","Get","下載");set("get-installer","Add","加入");
+ $("get-app").href="https://apps.apple.com/app/scriptable/id1405459188";
+ $("get-installer").href=SHARE;
+ $("version-note").hidden=SHARE_VERSION===2;
+ set("version-note","V2 is being tested. The current shared installer may install without verification.","V2 驗證測試中，目前分享的安裝器可能完成安裝，但不會回傳驗證結果。");
+ $("backup").hidden=!BACKUP;if(BACKUP)$("backup").href=BACKUP;
+ set("backup","Download installer file","下載捷徑備份檔");
+ $("install").textContent=mode==="setup"?tr("Install widget","安裝 Widget"):tr("Try again","重新安裝");
+ $("inapp").hidden=!inApp||done;set("inapp","Open in Safari to continue.","請改用 Safari 安裝。");
+ $("installed").hidden=!done;
+ const name=p?p.filename.replace(/\.js$/i,""):"";
+ $("open-script").hidden=!p;
+ if(p)$("open-script").href="scriptable:///run/"+encodeURIComponent(name);
+ set("open-script","Open widget","開啟 Widget");
+ $("check-script").hidden=done||mode!=="unverified"||!p;
+ if(p)$("check-script").href="scriptable:///run/"+encodeURIComponent(name);
+ set("check-script","Check in Scriptable","在 Scriptable 查看");
+ set("home-title","Add to Home Screen","加入主畫面");
+ set("home-1","Touch and hold your Home Screen → Add Widget → Scriptable.","長按主畫面 → 加入小工具 → Scriptable。");
+ $("home-2").textContent=tr("Edit the widget and select: ","編輯小工具並選擇腳本：")+name;
+ $("manual").hidden=done||!p||!selected.startsWith("sticky-note");
+ set("manual","Alternative: download .scriptable file","備用：下載 .scriptable 安裝檔");
+}
+function launch(id){
+ if(inApp){openPanel(id,"setup");return;}
+ let attempt;
+ try{attempt=Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,"0")).join("");}
+ catch(_){attempt=Date.now().toString(36)+Math.random().toString(36).slice(2);}
+ pending={id,attempt,started:Date.now()};put(PKEY,pending);result=null;openPanel(id,"pending");
+ location.href=installURL(BASE,id,attempt);
+}
+$("close").addEventListener("click",closePanel);
+$("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closePanel();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("overlay").hidden)closePanel();});
+$("install").addEventListener("click",()=>{if(products.has(selected))launch(selected);});
+$("help").addEventListener("click",()=>openPanel(products.keys().next().value||null,"setup"));
+$("lang").addEventListener("click",()=>{zh=!zh;put(LKEY,zh);language();});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(BASE);set("copy","Copied","已複製");}catch(_){window.prompt(tr("Copy this link","請複製這個網址"),BASE);}});
+window.addEventListener("pageshow",()=>{
+ if(get(VKEY)?.version===2)verified=true;
+ const next=get(PKEY);if(!next&&pending){pending=null;closePanel();}
+});
+language();
+try{
+ const res=await fetch(MANIFEST+"?t="+Date.now(),{cache:"no-store",credentials:"omit"});
+ if(!res.ok)throw Error("catalog");
+ const m=await res.json();
+ if(!m||Array.isArray(m)||typeof m!=="object")throw Error("catalog");
+ $("catalog").replaceChildren();
+ for(const [id,p] of Object.entries(m)){
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)||!p||typeof p.filename!=="string"||!p.store||!["beta","public"].includes(p.store.status)||typeof p.store.title!=="string"||!p.store.title.trim())continue;
+  const card=el("article","product"),visual=el("div","visual");
+  if(id.startsWith("sticky-note"))visual.append($("sticky-preview").content.cloneNode(true));
+  else visual.append(el("div","generic-preview",p.store.title));
+  const body=el("div","product-body"),meta=el("div","kicker",p.store.status==="beta"?"BETA · FREE":"FREE");
+  const line=el("div","product-line"),text=el("div","product-text"),desc=el("p","description",description(id,p)),button=el("button","get",tr("Get","取得"));
+  button.type="button";button.setAttribute("aria-label",tr("Get ","取得 ")+p.store.title);
+  button.addEventListener("click",()=>{if(verified&&!inApp)launch(id);else openPanel(id,"setup");});
+  text.append(el("h2","",p.store.title),desc);line.append(text,button);body.append(meta,line);card.append(visual,body);$("catalog").append(card);
+  products.set(id,{p,desc,button});
+ }
+ if(!products.size)$("catalog").append(el("p","muted",tr("More widgets are coming.","更多作品即將推出。")));
+ language();
+ if(result)openPanel(products.has(result.id)?result.id:products.keys().next().value||null,result.kind);
+ else if(pending&&products.has(pending.id))openPanel(pending.id,"pending");
+}catch(_){$("catalog").replaceChildren(el("p","muted",tr("Could not load widgets. Refresh to try again.","無法載入作品，請重新整理。")));if(result)openPanel(null,result.kind);}
+})();
+</script></body></html>
