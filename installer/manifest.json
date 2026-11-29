@@ -6,5 +6,9 @@
   "sticky-note-test-2": {
     "url": "https://raw.githubusercontent.com/andyveloper97/sticky-note-widget/main/Sticky-Note.js",
     "filename": "andyveloper-install-test-2.js"
+  },
+  "sticky-note-test-3": {
+    "url": "https://raw.githubusercontent.com/andyveloper97/sticky-note-widget/main/Sticky-Note.js",
+    "filename": "andyveloper-install-test-3.js"
   }
 }
