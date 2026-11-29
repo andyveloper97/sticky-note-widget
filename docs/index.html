@@ -4,6 +4,20 @@
 :root{color-scheme:light dark;--bg:#f7f7f5;--surface:#fff;--text:#222420;--muted:#777a72;--line:#e7e8e3;--soft:#f0f1ed;--ink:#30382e;--on:#fff;--good:#296747;--goodbg:#eaf4ed}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;-webkit-font-smoothing:antialiased}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid #789bcf;outline-offset:3px}main{max-width:820px;margin:auto;padding:18px 22px 40px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 20px}.brand{font-weight:800;font-size:23px;letter-spacing:-1.4px}.nav{display:flex;align-items:center;gap:14px}.bare{border:0;background:none;color:var(--muted);font-size:13px;padding:9px 0}.lang{border:1px solid var(--line);border-radius:30px;padding:6px 12px;background:var(--surface);color:var(--text);font-size:12px}.hero{padding:16px 0 28px}.kicker{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.12em}h1{font-size:clamp(35px,7vw,54px);line-height:1.12;letter-spacing:-.05em;margin:10px 0}h2{font-size:21px;letter-spacing:-.035em;line-height:1.25;margin:0}p{margin:0}.muted,.hero p{color:var(--muted)}.section-title{font-size:18px;font-weight:650;margin:0 0 12px}.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.product{background:var(--surface);border:1px solid var(--line);border-radius:23px;overflow:hidden;min-width:0}.visual{height:188px;background:radial-gradient(ellipse at 18% 95%,#6986a6,#2b4059 43%,#17273c 88%);padding:22px;display:grid;place-items:center}.note{width:min(95%,265px);padding:17px 19px;border-radius:23px;background:#ffffff25;border:1px solid #ffffff55;color:white;box-shadow:inset 0 1px 1px #ffffff50,0 10px 28px #0002}.note strong{display:block;font-size:14px;margin-bottom:9px}.note span{display:block;font-size:12px;line-height:1.8}.generic-preview{color:white;font-size:24px;font-weight:650;text-align:center}.product-body{padding:16px 17px 20px}.product-line{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:6px}.product-text{min-width:0}.description{font-size:13px;color:var(--muted);margin-top:6px}.get,.tool-btn{border:0;border-radius:40px;background:var(--soft);color:var(--text);padding:8px 16px;font-weight:700;flex:none;font-size:14px;text-align:center}.banner,.notice{border-radius:14px;background:var(--soft);padding:12px 14px;font-size:13px;color:var(--muted);margin-bottom:14px}.banner .bare{margin-top:3px}.notice.good{color:var(--good);background:var(--goodbg)}footer{font-size:12px;color:var(--muted);padding:24px 0}.sheet-open{overflow:hidden}.overlay{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:10;padding-top:24px}.sheet{background:var(--surface);width:min(100%,480px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border-radius:25px 25px 0 0;padding:16px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 15px 55px #0003}.handle{margin:0 auto 14px;background:var(--line);width:35px;height:4px;border-radius:6px}.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.sheet-head h2{font-size:26px;margin-top:4px}.close{border:0;background:var(--soft);color:var(--muted);border-radius:50%;width:34px;height:34px;font-size:22px;line-height:1}.intro{font-size:13px;color:var(--muted);margin-bottom:12px}.tool{border-top:1px solid var(--line);padding:13px 0;display:flex;align-items:center;gap:12px}.tool-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#30476c;color:#fff;font-size:20px;font-weight:700;flex:none}.tool-icon.alt{background:#a38a66}.tool-text{flex:1;min-width:0}.tool-text strong{font-size:14px;display:block;overflow-wrap:anywhere}.tool-text span{display:block;color:var(--muted);font-size:12px;margin-top:2px}.primary{display:block;width:100%;border:0;border-radius:14px;background:var(--ink);color:var(--on);text-align:center;font-weight:650;padding:14px 16px;min-height:48px;margin-top:12px}.primary:disabled{opacity:.45;cursor:default}.fine{font-size:11px;color:var(--muted);margin:9px 0;line-height:1.5}.secondary{display:block;text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0;text-decoration:underline;text-underline-offset:3px}.home{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}.home strong{font-size:14px}.home p{color:var(--muted);font-size:13px;margin:7px 0;overflow-wrap:anywhere}
 @media(max-width:580px){main{padding:14px 18px 28px}.hero{padding:10px 0 24px}.catalog{grid-template-columns:1fr}.visual{height:180px}}@media(min-width:650px){.overlay{align-items:center;padding:20px}.sheet{border-radius:25px}.handle{display:none}}@media(prefers-color-scheme:dark){:root{--bg:#151714;--surface:#20221f;--text:#f0f1ee;--muted:#a9ada4;--line:#363a33;--soft:#30342e;--ink:#e5eadf;--on:#242821;--good:#a1d6ba;--goodbg:#253d30}}
+
+/* Ordered, compact first-time installation steps. */
+.install-steps{list-style:none;margin:0;padding:0}
+.install-step{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:start;column-gap:12px;border-top:1px solid var(--line);padding:15px 0}
+.install-step .tool-text{padding-top:3px}
+.install-step .tool-text strong{font-size:15px;line-height:1.35}
+.install-step .tool-text span{font-size:12px;line-height:1.5;margin-top:4px}
+.step-number{width:30px;height:30px;display:grid;place-items:center;background:var(--soft);color:var(--muted);border-radius:50%;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.install-step .tool-btn{min-width:54px;min-height:38px;display:grid;place-items:center;padding:8px 13px}
+.final-step{grid-template-columns:30px minmax(0,1fr);padding-bottom:3px}
+.final-step .step-number{background:var(--ink);color:var(--on)}
+.final-step .primary{margin-top:13px;min-height:48px}
+#setup .fine{margin:12px 0 0}
+@media(max-width:350px){.install-step{column-gap:8px;grid-template-columns:27px minmax(0,1fr) auto}.step-number{width:27px;height:27px}.final-step{grid-template-columns:27px minmax(0,1fr)}.install-step .tool-btn{min-width:46px;padding:7px 10px}}
 </style></head><body><main>
 <header><a href="./" class="brand">andyveloper.</a><div class="nav"><button class="bare" id="help" type="button">Install help</button><button class="lang" id="lang" type="button">中文</button></div></header>
 <section id="browser-banner" class="banner" hidden><p id="browser-text"></p><button class="bare" id="copy" type="button">Copy link</button></section>
@@ -13,8 +27,15 @@
 <footer>by andyveloper · iPhone widgets</footer></main>
 <div class="overlay" id="overlay" hidden><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="panel-title"><div class="handle"></div><div class="sheet-head"><div><div class="kicker" id="panel-kicker">iPHONE WIDGET</div><h2 id="panel-title">Install</h2></div><button class="close" id="close" type="button" aria-label="Close">×</button></div>
 <p id="status" class="notice" role="status" hidden></p><p id="inapp" class="notice" hidden></p>
-<div id="setup"><p class="intro" id="setup-intro"></p><div class="tool"><span class="tool-icon" aria-hidden="true">{ }</span><div class="tool-text"><strong>Scriptable</strong><span id="app-desc"></span></div><a id="get-app" class="tool-btn" target="_blank" rel="noopener">Get</a></div><div class="tool"><span class="tool-icon alt" aria-hidden="true">↓</span><div class="tool-text"><strong>andyveloper Installer</strong><span id="installer-desc"></span></div><a id="get-installer" class="tool-btn" target="_blank" rel="noopener">Add</a></div><p class="fine" id="version-note"></p><a class="secondary" id="backup" hidden download></a></div>
-<button class="primary" id="install" type="button">Install widget</button><a class="secondary" id="check-script" hidden></a>
+<div id="setup">
+<p class="intro" id="setup-intro">Set up in 3 quick steps.</p>
+<ol class="install-steps">
+<li class="install-step"><span class="step-number" aria-hidden="true">1</span><div class="tool-text"><strong id="step-app-title">Get Scriptable</strong><span id="app-desc">Install and open it once.</span></div><a id="get-app" class="tool-btn" target="_blank" rel="noopener">Get</a></li>
+<li class="install-step"><span class="step-number" aria-hidden="true">2</span><div class="tool-text"><strong id="step-installer-title">Get andyveloper Installer</strong><span id="installer-desc">Tap Add Shortcut. Keep its name unchanged.</span></div><a id="get-installer" class="tool-btn" target="_blank" rel="noopener">Add</a></li>
+<li class="install-step final-step" id="step-install"><span class="step-number" aria-hidden="true">3</span><div class="tool-text"><strong id="step-install-title">Install Sticky Note</strong><span id="step-install-desc">After steps 1 and 2, install the widget.</span><button class="primary" id="install" type="button">Install Sticky Note</button></div></li>
+</ol>
+<p class="fine" id="version-note"></p><a class="secondary" id="backup" hidden download></a>
+</div><a class="secondary" id="check-script" hidden></a>
 <div id="installed" hidden><a class="primary" id="open-script">Open widget</a><div class="home"><strong id="home-title"></strong><p id="home-1"></p><p id="home-2"></p></div></div>
 <a id="manual" class="secondary" href="https://github.com/andyveloper97/sticky-note-widget/releases/download/v1.0.0/Sticky-Note.scriptable" hidden>Alternative download</a>
 </section></div><script>
@@ -99,7 +120,7 @@ function renderPanel(){
  const p=products.get(selected)?.p,done=mode==="verified";
  $("panel-title").textContent=p?p.store.title:tr("Installation","安裝小工具");
  $("close").setAttribute("aria-label",tr("Close","關閉"));
- set("panel-kicker",done?"SCRIPT INSTALLED":"iPHONE WIDGET",done?"腳本已安裝":"iPhone 小工具");
+ set("panel-kicker",done?"SCRIPT INSTALLED":"FIRST TIME SETUP",done?"腳本已安裝":"首次安裝");
  $("status").hidden=mode==="setup";
  $("status").className=done?"notice good":"notice";
  const msgs={
@@ -112,11 +133,15 @@ function renderPanel(){
  };
  $("status").textContent=msgs[mode]||"";
  if(mode==="error"&&result?.code==="ICLOUD_FOLDER")$("status").textContent=tr("Open Scriptable once and enable its iCloud access, then retry.","請先開啟 Scriptable 並啟用其 iCloud 存取，再重試。");
- $("setup").hidden=done;$("install").hidden=done||!p;
+ $("setup").hidden=done;$("step-install").hidden=done||!p;$("install").hidden=done||!p;
  $("install").disabled=inApp;
- set("setup-intro","First time? Get these two free tools once.","第一次使用？先取得這兩個免費工具。");
- set("app-desc","Install and open once","下載並開啟一次");
- set("installer-desc","Tap Add Shortcut","點選「加入捷徑」");
+ set("setup-intro","Set up in 3 quick steps.","依序完成以下三個步驟。");
+ set("step-app-title","Get Scriptable","下載 Scriptable");
+ set("step-installer-title","Get andyveloper Installer","安裝 andyveloper Installer");
+ $("step-install-title").textContent=tr("Install ","安裝 ")+(p?p.store.title:tr("widget","小工具"));
+ set("step-install-desc","After steps 1 and 2, install the widget.","完成前兩步後，再安裝此小工具。");
+ set("app-desc","Install and open it once.","下載並開啟 App 一次。");
+ set("installer-desc","Tap Add Shortcut. Keep its name unchanged.","點選「加入捷徑」，保留原名稱。");
  set("get-app","Get","下載");set("get-installer","Add","加入");
  $("get-app").href="https://apps.apple.com/app/scriptable/id1405459188";
  $("get-installer").href=SHARE;
@@ -124,7 +149,7 @@ function renderPanel(){
  set("version-note","V2 is being tested. The current shared installer may install without verification.","V2 驗證測試中，目前分享的安裝器可能完成安裝，但不會回傳驗證結果。");
  $("backup").hidden=!BACKUP;if(BACKUP)$("backup").href=BACKUP;
  set("backup","Download installer file","下載捷徑備份檔");
- $("install").textContent=mode==="setup"?tr("Install widget","安裝 Widget"):tr("Try again","重新安裝");
+ $("install").textContent=(mode==="setup"?tr("Install ","安裝 "):tr("Retry ","重新安裝 "))+(p?p.store.title:tr("widget","小工具"));
  $("inapp").hidden=!inApp||done;set("inapp","Open in Safari to continue.","請改用 Safari 安裝。");
  $("installed").hidden=!done;
  const name=p?p.filename.replace(/\.js$/i,""):"";
