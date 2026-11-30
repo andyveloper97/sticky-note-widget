@@ -20,8 +20,8 @@ function installURL(base,id,attempt){
  const callback=cb=>base+"?"+query({cb,product:id,attempt});
  return "shortcuts://x-callback-url/run-shortcut?"+query({...input,"x-success":callback("success"),"x-error":callback("error"),"x-cancel":callback("cancel")});
 }
-function read(){try{return JSON.parse(sessionStorage.getItem(KEY)||"null");}catch(_){return null;}}
-function clear(){try{sessionStorage.removeItem(KEY);}catch(_){}}
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(_){return null;}}
+function clear(){try{localStorage.removeItem(KEY);}catch(_){}}
 function receipt(search,pending,now){
  const q=new URLSearchParams(search);
  if(!q.has("cb"))return null;
@@ -41,7 +41,7 @@ if(r){
 btn.addEventListener("click",()=>{
  const attempt=Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,"0")).join("");
  const pending={id:ID,attempt,started:Date.now()};
- try{sessionStorage.setItem(KEY,JSON.stringify(pending));}catch(_){status.textContent="Safari 無法儲存測試狀態，請退出私密限制後重試。";return;}
+ try{localStorage.setItem(KEY,JSON.stringify(pending));}catch(_){status.textContent="Safari 無法儲存測試狀態，請確認瀏覽器允許網站儲存資料。";return;}
  status.textContent="已送出呼叫，等待捷徑回傳。";check.hidden=true;
  location.href=installURL(BASE,ID,attempt);
 });
