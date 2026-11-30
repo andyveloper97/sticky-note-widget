@@ -63,7 +63,8 @@
 const BASE="https://andyveloper97.github.io/sticky-note-widget/";
 const MANIFEST="https://raw.githubusercontent.com/andyveloper97/sticky-note-widget/main/installer/manifest.json";
 const SHARE="https://www.icloud.com/shortcuts/cdff6895b5ca45d5a0eb43e09d8e8f2a";
-const SHARE_VERSION=1; // set to 2 only after the new V2 iCloud shortcut is tested and shared
+const SHARE_VERSION=1; // Switch only with the tested, matching V2 iCloud share.
+const INSTALLER_NAME=SHARE_VERSION===2?"andyveloper-install-v2":"andyveloper Installer";
 const BACKUP=null; // The installation sheet remains unchanged.
 const BACKUP_ASSET="andyveloper%20Installer.shortcut";
 const BACKUP_SHA256="ab9837faf3eaea389aaaa9726c7dca02e5b718c5910d34e2797761d29c7531b3";
@@ -82,8 +83,10 @@ function params(text){
  return out;
 }
 function installURL(base,id,attempt){
+ const input={name:INSTALLER_NAME,input:"text",text:id};
+ if(SHARE_VERSION!==2)return "shortcuts://run-shortcut?"+query(input);
  const callback=cb=>base+"?"+query({cb,product:id,attempt});
- return "shortcuts://x-callback-url/run-shortcut?"+query({name:"andyveloper Installer",input:"text",text:id,"x-success":callback("success"),"x-error":callback("error"),"x-cancel":callback("cancel")});
+ return "shortcuts://x-callback-url/run-shortcut?"+query({...input,"x-success":callback("success"),"x-error":callback("error"),"x-cancel":callback("cancel")});
 }
 function receipt(search,pending,now){
  const q=params(search);
@@ -104,9 +107,10 @@ function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}cat
 function remove(k){try{localStorage.removeItem(k);}catch(_){}}
 let zh=get(LKEY);if(typeof zh!=="boolean")zh=/^zh/i.test(navigator.language||"");
 const tr=(en,cn)=>zh?cn:en;
-let pending=get(PKEY),verified=get(VKEY)?.version===2;
+let pending=SHARE_VERSION===2?get(PKEY):null,verified=SHARE_VERSION===2&&get(VKEY)?.version===2;
 if(!pending||!Number.isFinite(pending.started)||Date.now()-pending.started>TTL||Date.now()<pending.started){pending=null;remove(PKEY);}
-let result=receipt(location.search,pending,Date.now());
+let result=SHARE_VERSION===2?receipt(location.search,pending,Date.now()):null;
+if(SHARE_VERSION!==2&&params(location.search).cb){try{history.replaceState(null,"",location.pathname+location.hash);}catch(_){}}
 if(result){
  if(result.kind==="verified"){verified=true;put(VKEY,{version:2,at:Date.now()});}
  if(result.kind!=="unmatched"){pending=null;remove(PKEY);}
@@ -169,6 +173,7 @@ function renderPanel(){
  const msgs={
  verified:tr("Installed.","已安裝。"),
  pending:tr("Waiting for confirmation. No response? Add the installer and retry.","等待安裝確認。若沒有反應，請加入安裝器後重試。"),
+ launched:tr("Check Scriptable after the installer runs. If a shortcut already exists, replace it when adding.","執行後請至 Scriptable 確認。若已有同名捷徑，加入時請選擇取代。"),
  unverified:tr("Installation not confirmed. Check Scriptable.","尚未確認安裝，請查看 Scriptable。"),
  error:tr("Could not install. Check both tools and try again.","無法完成安裝，請確認兩個工具已安裝後重試。"),
  cancel:tr("Installation cancelled.","已取消安裝。"),
@@ -182,7 +187,7 @@ function renderPanel(){
  set("step-app-title","Scriptable","Scriptable");
  set("step-installer-title","andyveloper Installer","andyveloper Installer");
  set("app-desc","Install and open once","下載並開啟一次");
- set("installer-desc","Tap Add Shortcut","點選「加入捷徑」");
+ set("installer-desc","Add Shortcut · Replace if prompted","加入捷徑；若已有同名請取代");
  set("get-app","Get","下載");set("get-installer","Add","加入");
  $("get-app").href="https://apps.apple.com/app/scriptable/id1405459188";
  $("get-installer").href=SHARE;
@@ -195,8 +200,8 @@ function renderPanel(){
  $("open-script").hidden=!p;
  if(p)$("open-script").href="scriptable:///run/"+encodeURIComponent(name);
  set("open-script","Open widget","開啟 Widget");
- $("check-script").hidden=done||mode!=="unverified"||!p;
- if(p)$("check-script").href="scriptable:///run/"+encodeURIComponent(name);
+ $("check-script").hidden=done||!["unverified","launched"].includes(mode)||!p;
+ if(p)$("check-script").href="scriptable:///open/"+encodeURIComponent(name);
  set("check-script","Open in Scriptable","在 Scriptable 開啟");
  set("home-title","Add to Home Screen","加入主畫面");
  set("home-1","Hold the Home Screen → Add Widget → Scriptable.","長按主畫面 → 加入小工具 → Scriptable。");
@@ -204,6 +209,10 @@ function renderPanel(){
 }
 function launch(id){
  if(inApp){openPanel(id,"setup");return;}
+ if(SHARE_VERSION!==2){
+  pending=null;remove(PKEY);result=null;openPanel(id,"launched");
+  location.href=installURL(BASE,id,"");return;
+ }
  let attempt;
  try{attempt=Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,"0")).join("");}
  catch(_){attempt=Date.now().toString(36)+Math.random().toString(36).slice(2);}
@@ -219,7 +228,7 @@ $("help-close").addEventListener("click",()=>$("help-dialog").close());
 $("lang").addEventListener("click",()=>{zh=!zh;put(LKEY,zh);language();});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(BASE);set("copy","Copied","已複製");}catch(_){window.prompt(tr("Copy this link","請複製這個網址"),BASE);}});
 window.addEventListener("pageshow",()=>{
- if(get(VKEY)?.version===2)verified=true;
+ if(SHARE_VERSION===2&&get(VKEY)?.version===2)verified=true;
  const next=get(PKEY);if(!next&&pending){pending=null;closePanel();}
 });
 language();
@@ -244,7 +253,7 @@ try{
  if(!products.size)$("catalog").append(el("p","muted",tr("More widgets are coming.","更多作品即將推出。")));
  language();
  if(result)openPanel(products.has(result.id)?result.id:products.keys().next().value||null,result.kind);
- else if(pending&&products.has(pending.id))openPanel(pending.id,"pending");
+ else if(SHARE_VERSION===2&&pending&&products.has(pending.id))openPanel(pending.id,"pending");
 }catch(_){$("catalog").replaceChildren(el("p","muted",tr("Could not load widgets. Refresh to retry.","無法載入，請重新整理。")));if(result)openPanel(null,result.kind);}
 })();
 </script></body></html>
