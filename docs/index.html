@@ -51,9 +51,10 @@
 </div><a class="secondary" id="check-script" hidden></a>
 <div id="installed" hidden><a class="primary" id="open-script">Open widget</a><div class="home"><strong id="home-title"></strong><p id="home-1"></p><p id="home-2"></p></div></div>
 </section></div>
-<dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title" aria-describedby="help-steps help-fallback">
+<dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title" aria-describedby="help-steps help-fallback help-shortcut-fallback">
  <div class="help-head"><h2 id="help-title">Installation help</h2><button class="close" id="help-close" type="button" aria-label="Close">×</button></div>
  <p id="help-steps">Get and open Scriptable → Add andyveloper Installer → Install widget → Add to Home Screen.</p>
+ <p id="help-shortcut-fallback" hidden><span id="help-shortcut-prefix">Can't add the shortcut? </span><a id="help-shortcut-download" download="andyveloper Installer.shortcut">Download the installer</a><span id="help-shortcut-suffix"> and open it in Files.</span></p>
  <p id="help-fallback"><span id="help-retry">If it fails, retry in Safari or </span><a id="manual" href="https://github.com/andyveloper97/sticky-note-widget/releases/download/v1.0.0/Sticky-Note.scriptable" target="_blank" rel="noopener">download the Sticky Note file</a><span id="help-import"> and share it from Files to Scriptable.</span></p>
 </dialog>
 <script>
@@ -63,7 +64,9 @@ const BASE="https://andyveloper97.github.io/sticky-note-widget/";
 const MANIFEST="https://raw.githubusercontent.com/andyveloper97/sticky-note-widget/main/installer/manifest.json";
 const SHARE="https://www.icloud.com/shortcuts/cdff6895b5ca45d5a0eb43e09d8e8f2a";
 const SHARE_VERSION=1; // set to 2 only after the new V2 iCloud shortcut is tested and shared
-const BACKUP=null; // signed .shortcut backup, when available
+const BACKUP=null; // The installation sheet remains unchanged.
+const BACKUP_ASSET="andyveloper%20Installer.shortcut";
+const BACKUP_SHA256="ab9837faf3eaea389aaaa9726c7dca02e5b718c5910d34e2797761d29c7531b3";
 const PKEY="andyveloper.pending.v2",VKEY="andyveloper.verified.v2",LKEY="andyveloper.lang";
 
 const TTL=30*60*1000;
@@ -113,6 +116,20 @@ let selected=null,mode="setup",focusBefore=null;
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function set(id,en,cn){$(id).textContent=tr(en,cn);}
 function description(id,p){return id.startsWith("sticky-note")?tr("Three themes. Adjustable transparency. Separate notes.","三種主題、透明度可調、獨立便條。"):zh&&p.store.descriptionZh?p.store.descriptionZh:p.store.description||"";}
+async function checkShortcutBackup(){
+ const row=$("help-shortcut-fallback"),link=$("help-shortcut-download");
+ row.hidden=true;link.removeAttribute("href");
+ try{
+  const response=await fetch(BASE+BACKUP_ASSET,{cache:"no-store",credentials:"omit"});
+  if(!response.ok)return;
+  const bytes=await response.arrayBuffer();
+  if(bytes.byteLength!==24381)return;
+  const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
+  const hex=Array.from(digest,v=>v.toString(16).padStart(2,"0")).join("");
+  if(hex!==BACKUP_SHA256)return;
+  link.href=BASE+BACKUP_ASSET;row.hidden=false;
+ }catch(_){}
+}
 function language(){
  document.documentElement.lang=zh?"zh-Hant":"en";
  set("headline","Widgets for iPhone.","iPhone 小工具");
@@ -122,6 +139,9 @@ function language(){
  set("help-retry","If it fails, retry in Safari or ","若安裝失敗，請用 Safari 重試，或");
  set("manual","download the Sticky Note file","下載 Sticky Note 安裝檔");
  set("help-import"," and share it from Files to Scriptable.","，從「檔案」分享至 Scriptable。");
+ set("help-shortcut-prefix","Can't add the shortcut? ","無法加入捷徑？");
+ set("help-shortcut-download","Download the installer","下載安裝器");
+ set("help-shortcut-suffix"," and open it in Files.","，在「檔案」中開啟。");
  $("help-close").setAttribute("aria-label",tr("Close","關閉"));
  set("browser-text","Open in Safari to install. Use your app’s menu.","請從 App 選單選擇以 Safari 開啟，再進行安裝。");
  set("copy","Copy link","複製網址");
@@ -194,7 +214,7 @@ $("close").addEventListener("click",closePanel);
 $("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closePanel();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("overlay").hidden)closePanel();});
 $("install").addEventListener("click",()=>{if(products.has(selected))launch(selected);});
-$("help").addEventListener("click",()=>{if(!$("help-dialog").open)$("help-dialog").showModal();});
+$("help").addEventListener("click",()=>{if(!$("help-dialog").open){$("help-dialog").showModal();checkShortcutBackup();}});
 $("help-close").addEventListener("click",()=>$("help-dialog").close());
 $("lang").addEventListener("click",()=>{zh=!zh;put(LKEY,zh);language();});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(BASE);set("copy","Copied","已複製");}catch(_){window.prompt(tr("Copy this link","請複製這個網址"),BASE);}});
